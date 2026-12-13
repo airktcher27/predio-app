@@ -315,6 +315,65 @@ let zonaFiltro = preferencia("zona", "todas");
 // Filtro por barrio: lo que escribes busca entre los barrios de los avisos; los que tocas quedan elegidos.
 let barriosSel = new Set((preferencia("barrios", []) || []).filter((x) => typeof x === "string"));
 let textoBarrio = "";
+// Más filtros: parqueadero, habitaciones, baños, antigüedad y área. Se recuerdan en este dispositivo.
+const EXTRA_VACIO = () => ({ gar: "todos", hab: [], ban: [], ant: [], m2min: 0, m2max: 0 });
+let extra = { ...EXTRA_VACIO(), ...(preferencia("filtros", {}) || {}) };
+for (const k of ["hab", "ban", "ant"]) extra[k] = Array.isArray(extra[k]) ? extra[k].map(Number).filter((n) => n > 0) : [];
+const cuantosExtra = () => (extra.gar !== "todos") + (extra.hab.length > 0) + (extra.ban.length > 0) + (extra.ant.length > 0) + (extra.m2min > 0 || extra.m2max > 0);
+function pasaExtra(a) {
+  if (extra.gar === "con" && !(a.gar > 0)) return false;
+  if (extra.gar === "sin" && a.gar !== 0) return false;
+  if (extra.hab.length && !extra.hab.includes(Math.min(4, Number(a.hab)))) return false;
+  if (extra.ban.length && !extra.ban.includes(Math.min(3, Number(a.ban)))) return false;
+  if (extra.ant.length && !extra.ant.includes(Number(a.ant))) return false;
+  if (extra.m2min > 0 && !(a.m2 >= extra.m2min)) return false;
+  if (extra.m2max > 0 && !(a.m2 <= extra.m2max)) return false;
+  return true;
+}
+function pintarExtra() {
+  for (const g of $$("#mas-filtros [data-grupo]")) {
+    const k = g.dataset.grupo;
+    for (const b of $$("[data-valor]", g)) b.setAttribute("aria-pressed", String(k === "gar" ? extra.gar === b.dataset.valor : extra[k].includes(Number(b.dataset.valor))));
+  }
+  const n = cuantosExtra();
+  $("#cuenta-filtros").textContent = n;
+  $("#cuenta-filtros").classList.toggle("oculto", !n);
+  $("#limpiar-filtros").classList.toggle("oculto", !n);
+}
+function cambiarExtra() {
+  guardarPreferencia("filtros", extra);
+  mostrar = 40;
+  pintarOfertas();
+}
+$("#mas-filtros").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-valor]");
+  if (b) {
+    const k = b.closest("[data-grupo]").dataset.grupo;
+    if (k === "gar") extra.gar = b.dataset.valor;
+    else { const v = Number(b.dataset.valor); extra[k] = extra[k].includes(v) ? extra[k].filter((x) => x !== v) : [...extra[k], v]; }
+    cambiarExtra();
+  } else if (e.target.closest("#limpiar-filtros")) {
+    extra = EXTRA_VACIO();
+    $("#m2-min").value = "";
+    $("#m2-max").value = "";
+    cambiarExtra();
+  }
+});
+let temporizadorArea;
+for (const id of ["#m2-min", "#m2-max"]) {
+  $(id).addEventListener("input", () => {
+    clearTimeout(temporizadorArea);
+    temporizadorArea = setTimeout(() => {
+      extra.m2min = aNumero($("#m2-min").value);
+      extra.m2max = aNumero($("#m2-max").value);
+      cambiarExtra();
+    }, 400);
+  });
+}
+$("#m2-min").value = extra.m2min || "";
+$("#m2-max").value = extra.m2max || "";
+if (cuantosExtra()) $("#mas-filtros").open = true;
+
 // Filtro por estrato: puedes elegir varios; sin ninguno elegido, se muestran todos.
 let estratosSel = new Set((preferencia("estratos", []) || []).map(Number).filter((n) => n >= 1 && n <= 6));
 const claveBarrio = (a) => (a.barrio ? slug(a.barrio) : "");
@@ -334,6 +393,7 @@ function lista({ sinBarrio = false, sinEstrato = false } = {}) {
     if (zonaFiltro !== "todas" && a.zona !== zonaFiltro) return false;
     if (!sinBarrio && !pasaBarrio(a)) return false;
     if (!sinEstrato && estratosSel.size && !estratosSel.has(Number(a.est))) return false;
+    if (!pasaExtra(a)) return false;
     if (filtro === "guardados" || filtro === "todos") return true;
     if (!enRango(a, rango)) return false;
     return filtro === "rango" || buena(a);
@@ -455,13 +515,16 @@ function pintarOfertas() {
     ...zonas.map((z) => `<button type="button" class="chip" data-zona="${escapar(slug(z.nombre))}" aria-pressed="${zonaFiltro === slug(z.nombre)}">${escapar(z.nombre)}</button>`),
   ].join("");
   pintarEstratos();
+  pintarExtra();
   pintarBarrios();
   const l = ordenar(lista());
   const que = { buenas: "buenas ofertas", rango: "en tu rango", guardados: "guardados", todos: "avisos" }[filtro];
   const rango = rangoDe(op);
+  const nExtra = cuantosExtra();
+  const porExtra = nExtra ? ` · ${nExtra === 1 ? "1 filtro más" : `${nExtra} filtros más`}` : "";
   const porEstrato = estratosSel.size ? ` · estrato ${[...estratosSel].sort((x, y) => x - y).join(", ")}` : "";
   const porBarrio = barriosSel.size ? ` en ${barriosSel.size === 1 ? "1 barrio" : `${barriosSel.size} barrios`}` : slug(textoBarrio) ? ` con «${textoBarrio.trim()}»` : "";
-  $("#resumen-lista").textContent = `${entero(l.length)} ${que}${porBarrio}${porEstrato}${filtro === "buenas" ? ` (al menos ${pct(datos.ajustes.umbral)} bajo sus parecidos)` : ""}${rango && (filtro === "buenas" || filtro === "rango") ? ` · ${plata(rango.min)} a ${plata(rango.max)}` : ""}`;
+  $("#resumen-lista").textContent = `${entero(l.length)} ${que}${porBarrio}${porEstrato}${porExtra}${filtro === "buenas" ? ` (al menos ${pct(datos.ajustes.umbral)} bajo sus parecidos)` : ""}${rango && (filtro === "buenas" || filtro === "rango") ? ` · ${plata(rango.min)} a ${plata(rango.max)}` : ""}`;
   $("#lista-inmuebles").innerHTML = l.slice(0, mostrar).map(fila).join("")
     || `<p class="vacio">${filtro === "buenas" && Object.keys(datos.inmuebles).length ? "Ninguna por ahora. Prueba «En mi rango» para ver todo lo que cabe en tu presupuesto." : "Nada por aquí todavía."}</p>`;
   $("#boton-mas").classList.toggle("oculto", l.length <= mostrar);

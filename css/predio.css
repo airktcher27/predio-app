@@ -112,3 +112,16 @@
 .chips-estratos .chip, .chips-barrios .chip { font-size: 12.5px; padding: 3px 10px; }
 .chips-estratos > .sutil, .chips-barrios > .sutil { font-size: 12.5px; }
 :is(html[data-estilo="gatitos"], html[data-estilo="tinta"]) #buscar-barrio { border: var(--contorno); }
+
+/* ----- Más filtros ----- */
+.mas-filtros { margin: 0 0 10px; border: 1px solid var(--borde); border-radius: var(--radio-chico); background: var(--superficie); padding: 6px 12px; }
+.mas-filtros summary { cursor: pointer; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.cuerpo-filtros { display: flex; flex-direction: column; gap: 8px; padding: 8px 0 4px; }
+.cuerpo-filtros .chips { align-items: center; }
+.cuerpo-filtros .chip { font-size: 12.5px; padding: 3px 10px; }
+.cuerpo-filtros .sutil { font-size: 12.5px; min-width: 92px; }
+.fila-area { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13.5px; }
+.fila-area input { width: 76px; border: 1px solid var(--borde); background: var(--fondo); color: inherit; font: inherit; border-radius: var(--radio-chico); padding: 4px 8px; }
+.cuerpo-filtros .ayuda { margin: 0; font-size: 12.5px; }
+#limpiar-filtros { align-self: flex-start; }
+:is(html[data-estilo="gatitos"], html[data-estilo="tinta"]) .mas-filtros { border: var(--contorno); border-radius: 20px; }

@@ -34,10 +34,10 @@
       if (a.fondo) document.querySelector('meta[name="theme-color"]').setAttribute("content", a.fondo);
     } catch {}
   </script>
-  <link rel="stylesheet" href="css/temas.css?v=0.2.1">
-  <link rel="stylesheet" href="css/estilos.css?v=0.2.1">
-  <link rel="stylesheet" href="css/predio.css?v=0.2.1">
-  <link rel="stylesheet" href="css/gatitos.css?v=0.2.1">
+  <link rel="stylesheet" href="css/temas.css?v=0.2.2">
+  <link rel="stylesheet" href="css/estilos.css?v=0.2.2">
+  <link rel="stylesheet" href="css/predio.css?v=0.2.2">
+  <link rel="stylesheet" href="css/gatitos.css?v=0.2.2">
 </head>
 <body>
   <header class="barra">
@@ -79,6 +79,35 @@
       </div>
       <div class="chips chips-zonas" id="chips-zonas"></div>
       <div class="chips chips-estratos" id="chips-estratos"></div>
+      <details class="mas-filtros" id="mas-filtros">
+        <summary>Más filtros <span class="insignia oculto" id="cuenta-filtros"></span></summary>
+        <div class="cuerpo-filtros">
+          <div class="chips" data-grupo="gar"><span class="sutil">Parqueadero</span>
+            <button type="button" class="chip" data-valor="todos">Da igual</button>
+            <button type="button" class="chip" data-valor="con">Con</button>
+            <button type="button" class="chip" data-valor="sin">Sin</button></div>
+          <div class="chips" data-grupo="hab"><span class="sutil">Habitaciones</span>
+            <button type="button" class="chip" data-valor="1">1</button>
+            <button type="button" class="chip" data-valor="2">2</button>
+            <button type="button" class="chip" data-valor="3">3</button>
+            <button type="button" class="chip" data-valor="4">4 o más</button></div>
+          <div class="chips" data-grupo="ban"><span class="sutil">Baños</span>
+            <button type="button" class="chip" data-valor="1">1</button>
+            <button type="button" class="chip" data-valor="2">2</button>
+            <button type="button" class="chip" data-valor="3">3 o más</button></div>
+          <div class="chips" data-grupo="ant"><span class="sutil">Antigüedad</span>
+            <button type="button" class="chip" data-valor="1">Menos de 1 año</button>
+            <button type="button" class="chip" data-valor="2">1 a 8 años</button>
+            <button type="button" class="chip" data-valor="3">9 a 15 años</button>
+            <button type="button" class="chip" data-valor="4">16 a 30 años</button>
+            <button type="button" class="chip" data-valor="5">Más de 30 años</button></div>
+          <div class="fila-area"><span class="sutil">Área</span>
+            <input type="text" inputmode="numeric" id="m2-min" placeholder="desde" aria-label="Área desde, en m²" autocomplete="off"> a
+            <input type="text" inputmode="numeric" id="m2-max" placeholder="hasta" aria-label="Área hasta, en m²" autocomplete="off"> <span class="sutil">m²</span></div>
+          <p class="ayuda">Un grupo sin nada marcado no filtra. Puedes marcar varias opciones en cada grupo.</p>
+          <button type="button" class="enlace" id="limpiar-filtros">Quitar estos filtros</button>
+        </div>
+      </details>
       <div class="filtro-barrios">
         <input type="search" id="buscar-barrio" placeholder="Buscar barrio, por ejemplo Galerías" autocomplete="off" enterkeyhint="search" aria-label="Buscar barrio">
         <div class="chips chips-barrios" id="sugerencias-barrio"></div>
@@ -243,6 +272,6 @@
     </form>
   </dialog>
 
-  <script type="module" src="js/app.js?v=0.2.1"></script>
+  <script type="module" src="js/app.js?v=0.2.2"></script>
 </body>
 </html>

@@ -39,6 +39,15 @@ Ciencuadras y Metrocuadrado no se leen: sus condiciones o su robots.txt no lo pe
 npm test
 ```
 
+## Novedades de la 0.2.2 · Más filtros
+
+- En Ofertas hay un apartado «Más filtros», junto a los de estrato y barrio.
+- Parqueadero: da igual, con o sin.
+- Habitaciones (1, 2, 3, 4 o más) y baños (1, 2, 3 o más). Puedes marcar varias opciones.
+- Antigüedad, con los mismos rangos que usa Fincaraíz.
+- Área desde y hasta, en m².
+- El número junto al título dice cuántos filtros tienes puestos, y «Quitar estos filtros» los borra todos. Se recuerdan en cada dispositivo.
+
 ## Novedades de la 0.2.1 · Filtro por estrato
 
 - En Ofertas, una fila de estratos con cuántos avisos tiene cada uno: toca uno o varios para ver solo esos, o «Todos» para quitar el filtro. Se combina con zona, barrio, rango y orden, y se recuerda en este dispositivo.

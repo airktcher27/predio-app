@@ -1,5 +1,5 @@
 // Permite abrir la app sin internet. Siempre intenta traer la versión nueva primero.
-const CACHE = "predio-v0.2.1";
+const CACHE = "predio-v0.2.2";
 const ARCHIVOS = [
   "./", "index.html", "css/temas.css", "css/estilos.css", "css/predio.css", "css/gatitos.css",
   "js/app.js", "js/nucleo.js", "js/config.js", "js/registros.js", "js/fincaraiz.js", "js/puntaje.js",
