@@ -34,10 +34,10 @@
       if (a.fondo) document.querySelector('meta[name="theme-color"]').setAttribute("content", a.fondo);
     } catch {}
   </script>
-  <link rel="stylesheet" href="css/temas.css?v=0.1.0">
-  <link rel="stylesheet" href="css/estilos.css?v=0.1.0">
-  <link rel="stylesheet" href="css/predio.css?v=0.1.0">
-  <link rel="stylesheet" href="css/gatitos.css?v=0.1.0">
+  <link rel="stylesheet" href="css/temas.css?v=0.2.0">
+  <link rel="stylesheet" href="css/estilos.css?v=0.2.0">
+  <link rel="stylesheet" href="css/predio.css?v=0.2.0">
+  <link rel="stylesheet" href="css/gatitos.css?v=0.2.0">
 </head>
 <body>
   <header class="barra">
@@ -78,6 +78,11 @@
         </div>
       </div>
       <div class="chips chips-zonas" id="chips-zonas"></div>
+      <div class="filtro-barrios">
+        <input type="search" id="buscar-barrio" placeholder="Buscar barrio, por ejemplo Galerías" autocomplete="off" enterkeyhint="search" aria-label="Buscar barrio">
+        <div class="chips chips-barrios" id="sugerencias-barrio"></div>
+        <div class="chips chips-barrios" id="barrios-elegidos"></div>
+      </div>
       <div class="cabeza-sub">
         <p class="resumen-lista" id="resumen-lista"></p>
         <label class="orden"><span class="sutil">Ordenar por</span>
@@ -237,6 +242,6 @@
     </form>
   </dialog>
 
-  <script type="module" src="js/app.js?v=0.1.0"></script>
+  <script type="module" src="js/app.js?v=0.2.0"></script>
 </body>
 </html>

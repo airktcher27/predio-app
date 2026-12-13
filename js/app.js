@@ -312,11 +312,16 @@ $("#pestanas").addEventListener("click", (e) => {
 let op = preferencia("op", "venta");
 let filtro = preferencia("filtro", "buenas");
 let zonaFiltro = preferencia("zona", "todas");
+// Filtro por barrio: lo que escribes busca entre los barrios de los avisos; los que tocas quedan elegidos.
+let barriosSel = new Set((preferencia("barrios", []) || []).filter((x) => typeof x === "string"));
+let textoBarrio = "";
+const claveBarrio = (a) => (a.barrio ? slug(a.barrio) : "");
+const bonito = (t) => String(t || "").replace(/(^|[\s-])(\p{L})/gu, (m, s, l) => s + l.toUpperCase());
 let orden = preferencia("orden", "descuento");
 let mostrar = 40;
 $("#orden").value = orden;
 
-function lista() {
+function lista({ sinBarrio = false } = {}) {
   const c = calculo();
   const rango = rangoDe(op);
   const base = filtro === "guardados"
@@ -325,11 +330,70 @@ function lista() {
   return base.filter((a) => {
     if (a.op !== op) return false;
     if (zonaFiltro !== "todas" && a.zona !== zonaFiltro) return false;
+    if (!sinBarrio && !pasaBarrio(a)) return false;
     if (filtro === "guardados" || filtro === "todos") return true;
     if (!enRango(a, rango)) return false;
     return filtro === "rango" || buena(a);
   });
 }
+function pasaBarrio(a) {
+  if (barriosSel.size) return barriosSel.has(claveBarrio(a));
+  const t = slug(textoBarrio);
+  return !t || claveBarrio(a).includes(t);
+}
+// Barrios que aparecen en la lista actual (sin el filtro de barrio), con cuántos avisos tiene cada uno.
+function barriosDisponibles() {
+  const m = new Map();
+  for (const a of lista({ sinBarrio: true })) {
+    const k = claveBarrio(a);
+    if (!k) continue;
+    const x = m.get(k) || { k, nombre: bonito(a.barrio), n: 0 };
+    x.n++;
+    if (/[^\x00-\x7f]/.test(a.barrio) && !/[^\x00-\x7f]/.test(x.nombre)) x.nombre = bonito(a.barrio); // prefiere «Galerías» a «Galerias»
+    m.set(k, x);
+  }
+  return m;
+}
+function pintarBarrios() {
+  const disp = barriosDisponibles();
+  const t = slug(textoBarrio);
+  const sugeridos = t ? [...disp.values()].filter((x) => x.k.includes(t)).sort((x, y) => y.n - x.n || x.nombre.localeCompare(y.nombre)).slice(0, 14) : [];
+  $("#sugerencias-barrio").innerHTML = t
+    ? (sugeridos.map((x) => `<button type="button" class="chip" data-barrio="${escapar(x.k)}" aria-pressed="${barriosSel.has(x.k)}">${escapar(x.nombre)} <span class="sutil">${x.n}</span></button>`).join("")
+      || `<span class="sutil">Ningún barrio con «${escapar(textoBarrio)}» en esta lista.</span>`)
+    : "";
+  const nombreDe = (k) => disp.get(k)?.nombre || bonito(k.replace(/-/g, " "));
+  $("#barrios-elegidos").innerHTML = barriosSel.size
+    ? `<span class="sutil">Solo:</span>${[...barriosSel].map((k) => `<button type="button" class="chip" aria-pressed="true" data-quitar-barrio="${escapar(k)}" title="Quitar">${escapar(nombreDe(k))} <span class="sutil">${disp.get(k)?.n || 0}</span> ✕</button>`).join("")}<button type="button" class="enlace" data-quitar-barrio="*">Quitar filtro</button>`
+    : "";
+}
+function cambiarBarrios() {
+  guardarPreferencia("barrios", [...barriosSel]);
+  mostrar = 40;
+  pintarOfertas();
+}
+$("#buscar-barrio").addEventListener("input", (e) => { textoBarrio = e.target.value; mostrar = 40; pintarOfertas(); });
+$("#buscar-barrio").addEventListener("keydown", (e) => {
+  if (e.key !== "Enter") return;
+  e.preventDefault();
+  const primero = $("#sugerencias-barrio [data-barrio]");
+  if (primero && !barriosSel.has(primero.dataset.barrio)) { barriosSel.add(primero.dataset.barrio); textoBarrio = ""; e.target.value = ""; cambiarBarrios(); }
+});
+$("#sugerencias-barrio").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-barrio]");
+  if (!b) return;
+  const k = b.dataset.barrio;
+  if (barriosSel.has(k)) barriosSel.delete(k); else barriosSel.add(k);
+  cambiarBarrios();
+});
+$("#barrios-elegidos").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-quitar-barrio]");
+  if (!b) return;
+  if (b.dataset.quitarBarrio === "*") { barriosSel.clear(); textoBarrio = ""; $("#buscar-barrio").value = ""; }
+  else barriosSel.delete(b.dataset.quitarBarrio);
+  cambiarBarrios();
+});
+
 function ordenar(l) {
   const v = (a) => valoracion(a);
   const por = {
@@ -369,10 +433,12 @@ function pintarOfertas() {
     `<button type="button" class="chip" data-zona="todas" aria-pressed="${zonaFiltro === "todas"}">Todas</button>`,
     ...zonas.map((z) => `<button type="button" class="chip" data-zona="${escapar(slug(z.nombre))}" aria-pressed="${zonaFiltro === slug(z.nombre)}">${escapar(z.nombre)}</button>`),
   ].join("");
+  pintarBarrios();
   const l = ordenar(lista());
   const que = { buenas: "buenas ofertas", rango: "en tu rango", guardados: "guardados", todos: "avisos" }[filtro];
   const rango = rangoDe(op);
-  $("#resumen-lista").textContent = `${entero(l.length)} ${que}${filtro === "buenas" ? ` (al menos ${pct(datos.ajustes.umbral)} bajo sus parecidos)` : ""}${rango && (filtro === "buenas" || filtro === "rango") ? ` · ${plata(rango.min)} a ${plata(rango.max)}` : ""}`;
+  const porBarrio = barriosSel.size ? ` en ${barriosSel.size === 1 ? "1 barrio" : `${barriosSel.size} barrios`}` : slug(textoBarrio) ? ` con «${textoBarrio.trim()}»` : "";
+  $("#resumen-lista").textContent = `${entero(l.length)} ${que}${porBarrio}${filtro === "buenas" ? ` (al menos ${pct(datos.ajustes.umbral)} bajo sus parecidos)` : ""}${rango && (filtro === "buenas" || filtro === "rango") ? ` · ${plata(rango.min)} a ${plata(rango.max)}` : ""}`;
   $("#lista-inmuebles").innerHTML = l.slice(0, mostrar).map(fila).join("")
     || `<p class="vacio">${filtro === "buenas" && Object.keys(datos.inmuebles).length ? "Ninguna por ahora. Prueba «En mi rango» para ver todo lo que cabe en tu presupuesto." : "Nada por aquí todavía."}</p>`;
   $("#boton-mas").classList.toggle("oculto", l.length <= mostrar);
@@ -392,10 +458,10 @@ function fila(a) {
   if (a.fin) etiquetas.push(`<span class="etiqueta">Ya no aparece</span>`);
   if (m.estado === "guardado") etiquetas.push(`<span class="etiqueta estado-guardado">Guardado</span>`);
   const nuevo = !m.estado && !m.vista && a.desde && diasDesde(a.desde) <= 7;
-  const datosFila = [`${a.m2} m²`, a.hab != null ? `${a.hab} hab` : null, a.ban != null ? `${a.ban} baños` : null, a.gar ? "parqueadero" : null, a.est ? `estrato ${a.est}` : null].filter(Boolean).join(" · ");
+  const datosFila = [`${entero(a.m2)} m²`, a.hab != null ? `${a.hab} hab` : null, a.ban != null ? `${a.ban} ${a.ban === 1 ? "baño" : "baños"}` : null, a.gar ? "parqueadero" : null, a.est ? `estrato ${a.est}` : null].filter(Boolean).join(" · ");
   return `<button type="button" class="inmueble ${nuevo ? "es-nuevo" : ""}" data-inmueble="${escapar(a.id)}">
     <span class="inmueble-cabeza">${nuevo ? `<span class="punto-nuevo" title="Nuevo esta semana"></span>` : ""}
-      <span class="inmueble-lugar">${escapar(a.barrio || nombreZona(a.zona))}</span>
+      <span class="inmueble-lugar">${escapar(bonito(a.barrio) || nombreZona(a.zona))}</span>
       <span class="inmueble-precio">${escapar(plata(a.precio))}${a.op === "arriendo" ? "<small>/mes</small>" : ""}</span></span>
     <span class="inmueble-meta">${escapar(datosFila)} · ${escapar(porM2(ppm(a), a.op))}</span>
     <span class="etiquetas">${etiquetas.join("")}</span>

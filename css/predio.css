@@ -101,3 +101,12 @@
 .botones-fila.centro { justify-content: center; }
 .referencias h3 { font-size: 15px; margin: 0 0 4px; }
 .lista-enlaces { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; display: flex; flex-direction: column; gap: 4px; }
+
+/* ----- Filtro por barrio ----- */
+.filtro-barrios { display: flex; flex-direction: column; gap: 6px; margin: 0 0 10px; }
+#buscar-barrio { border: 1px solid var(--borde); background: var(--fondo); color: inherit; font: inherit; font-size: 14px; border-radius: 999px; padding: 7px 14px; max-width: 360px; width: 100%; }
+.chips-barrios { align-items: center; }
+.chips-barrios:empty { display: none; }
+.chips-barrios .chip { font-size: 12.5px; padding: 3px 10px; }
+.chips-barrios > .sutil { font-size: 12.5px; }
+:is(html[data-estilo="gatitos"], html[data-estilo="tinta"]) #buscar-barrio { border: var(--contorno); }

@@ -1,5 +1,5 @@
 // Predio · valores de fábrica compartidos por la app y el revisor.
-export const VERSION = "0.1.0";
+export const VERSION = "0.2.0";
 export const ZONAS_POR_DEFECTO = () => [
   { nombre: "Teusaquillo", activa: true },
   { nombre: "Castilla", activa: true },
