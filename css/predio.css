@@ -107,6 +107,8 @@
 #buscar-barrio { border: 1px solid var(--borde); background: var(--fondo); color: inherit; font: inherit; font-size: 14px; border-radius: 999px; padding: 7px 14px; max-width: 360px; width: 100%; }
 .chips-barrios { align-items: center; }
 .chips-barrios:empty { display: none; }
-.chips-barrios .chip { font-size: 12.5px; padding: 3px 10px; }
-.chips-barrios > .sutil { font-size: 12.5px; }
+.chips-estratos { align-items: center; margin: 0 0 8px; }
+.chips-estratos:empty { display: none; }
+.chips-estratos .chip, .chips-barrios .chip { font-size: 12.5px; padding: 3px 10px; }
+.chips-estratos > .sutil, .chips-barrios > .sutil { font-size: 12.5px; }
 :is(html[data-estilo="gatitos"], html[data-estilo="tinta"]) #buscar-barrio { border: var(--contorno); }

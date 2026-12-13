@@ -39,6 +39,10 @@ Ciencuadras y Metrocuadrado no se leen: sus condiciones o su robots.txt no lo pe
 npm test
 ```
 
+## Novedades de la 0.2.1 · Filtro por estrato
+
+- En Ofertas, una fila de estratos con cuántos avisos tiene cada uno: toca uno o varios para ver solo esos, o «Todos» para quitar el filtro. Se combina con zona, barrio, rango y orden, y se recuerda en este dispositivo.
+
 ## Novedades de la 0.2.0 · Filtro por barrio
 
 - En Ofertas, escribe parte del nombre de un barrio (por ejemplo «gale» o «quinta») y la lista se limita a los que coinciden. Debajo salen esos barrios con cuántos avisos tiene cada uno: toca los que quieras para quedarte solo con ellos, y combínalos con los demás filtros (zona, buenas ofertas, rango, orden). La selección se recuerda en este dispositivo.

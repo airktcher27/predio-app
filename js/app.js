@@ -315,13 +315,15 @@ let zonaFiltro = preferencia("zona", "todas");
 // Filtro por barrio: lo que escribes busca entre los barrios de los avisos; los que tocas quedan elegidos.
 let barriosSel = new Set((preferencia("barrios", []) || []).filter((x) => typeof x === "string"));
 let textoBarrio = "";
+// Filtro por estrato: puedes elegir varios; sin ninguno elegido, se muestran todos.
+let estratosSel = new Set((preferencia("estratos", []) || []).map(Number).filter((n) => n >= 1 && n <= 6));
 const claveBarrio = (a) => (a.barrio ? slug(a.barrio) : "");
 const bonito = (t) => String(t || "").replace(/(^|[\s-])(\p{L})/gu, (m, s, l) => s + l.toUpperCase());
 let orden = preferencia("orden", "descuento");
 let mostrar = 40;
 $("#orden").value = orden;
 
-function lista({ sinBarrio = false } = {}) {
+function lista({ sinBarrio = false, sinEstrato = false } = {}) {
   const c = calculo();
   const rango = rangoDe(op);
   const base = filtro === "guardados"
@@ -331,6 +333,7 @@ function lista({ sinBarrio = false } = {}) {
     if (a.op !== op) return false;
     if (zonaFiltro !== "todas" && a.zona !== zonaFiltro) return false;
     if (!sinBarrio && !pasaBarrio(a)) return false;
+    if (!sinEstrato && estratosSel.size && !estratosSel.has(Number(a.est))) return false;
     if (filtro === "guardados" || filtro === "todos") return true;
     if (!enRango(a, rango)) return false;
     return filtro === "rango" || buena(a);
@@ -354,6 +357,24 @@ function barriosDisponibles() {
   }
   return m;
 }
+function pintarEstratos() {
+  const n = new Map();
+  for (const a of lista({ sinEstrato: true })) { const e = Number(a.est); if (e >= 1 && e <= 6) n.set(e, (n.get(e) || 0) + 1); }
+  const lista6 = [...new Set([...n.keys(), ...estratosSel])].sort((x, y) => x - y);
+  $("#chips-estratos").innerHTML = lista6.length
+    ? `<span class="sutil">Estrato</span><button type="button" class="chip" data-estrato="todos" aria-pressed="${!estratosSel.size}">Todos</button>${lista6.map((e) => `<button type="button" class="chip" data-estrato="${e}" aria-pressed="${estratosSel.has(e)}">${e} <span class="sutil">${n.get(e) || 0}</span></button>`).join("")}`
+    : "";
+}
+$("#chips-estratos").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-estrato]");
+  if (!b) return;
+  if (b.dataset.estrato === "todos") estratosSel.clear();
+  else { const v = Number(b.dataset.estrato); if (estratosSel.has(v)) estratosSel.delete(v); else estratosSel.add(v); }
+  guardarPreferencia("estratos", [...estratosSel]);
+  mostrar = 40;
+  pintarOfertas();
+});
+
 function pintarBarrios() {
   const disp = barriosDisponibles();
   const t = slug(textoBarrio);
@@ -433,12 +454,14 @@ function pintarOfertas() {
     `<button type="button" class="chip" data-zona="todas" aria-pressed="${zonaFiltro === "todas"}">Todas</button>`,
     ...zonas.map((z) => `<button type="button" class="chip" data-zona="${escapar(slug(z.nombre))}" aria-pressed="${zonaFiltro === slug(z.nombre)}">${escapar(z.nombre)}</button>`),
   ].join("");
+  pintarEstratos();
   pintarBarrios();
   const l = ordenar(lista());
   const que = { buenas: "buenas ofertas", rango: "en tu rango", guardados: "guardados", todos: "avisos" }[filtro];
   const rango = rangoDe(op);
+  const porEstrato = estratosSel.size ? ` · estrato ${[...estratosSel].sort((x, y) => x - y).join(", ")}` : "";
   const porBarrio = barriosSel.size ? ` en ${barriosSel.size === 1 ? "1 barrio" : `${barriosSel.size} barrios`}` : slug(textoBarrio) ? ` con «${textoBarrio.trim()}»` : "";
-  $("#resumen-lista").textContent = `${entero(l.length)} ${que}${porBarrio}${filtro === "buenas" ? ` (al menos ${pct(datos.ajustes.umbral)} bajo sus parecidos)` : ""}${rango && (filtro === "buenas" || filtro === "rango") ? ` · ${plata(rango.min)} a ${plata(rango.max)}` : ""}`;
+  $("#resumen-lista").textContent = `${entero(l.length)} ${que}${porBarrio}${porEstrato}${filtro === "buenas" ? ` (al menos ${pct(datos.ajustes.umbral)} bajo sus parecidos)` : ""}${rango && (filtro === "buenas" || filtro === "rango") ? ` · ${plata(rango.min)} a ${plata(rango.max)}` : ""}`;
   $("#lista-inmuebles").innerHTML = l.slice(0, mostrar).map(fila).join("")
     || `<p class="vacio">${filtro === "buenas" && Object.keys(datos.inmuebles).length ? "Ninguna por ahora. Prueba «En mi rango» para ver todo lo que cabe en tu presupuesto." : "Nada por aquí todavía."}</p>`;
   $("#boton-mas").classList.toggle("oculto", l.length <= mostrar);
