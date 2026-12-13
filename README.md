@@ -39,6 +39,12 @@ Ciencuadras y Metrocuadrado no se leen: sus condiciones o su robots.txt no lo pe
 npm test
 ```
 
+## Novedades de la 0.3.0 · Sobrio y movimiento
+
+- Nuevo estilo **Sobrio**, con su letra incluida (funciona sin internet) y 12 tonos. En Ajustes, la fila **Tono** aparece al elegir Sobrio.
+- Nueva fila **Movimiento** en Ajustes: Según el sistema, Completo, Suave o Apagado. Vale para todas tus apps de este equipo.
+- Efectos: la pantalla entra por partes al abrir, las filas se levantan al pasar el cursor y aparecen al bajar por la lista, la lista se reacomoda al cambiar filtros u orden, el cambio entre Ofertas y Mercado se desliza, los diálogos y avisos entran suaves, el estilo y el modo cambian en círculo desde el botón, el check de «Guardado» se dibuja y hay un botón para volver arriba.
+
 ## Novedades de la 0.2.2 · Más filtros
 
 - En Ofertas hay un apartado «Más filtros», junto a los de estrato y barrio.

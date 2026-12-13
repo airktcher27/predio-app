@@ -125,3 +125,11 @@
 .cuerpo-filtros .ayuda { margin: 0; font-size: 12.5px; }
 #limpiar-filtros { align-self: flex-start; }
 :is(html[data-estilo="gatitos"], html[data-estilo="tinta"]) .mas-filtros { border: var(--contorno); border-radius: 20px; }
+
+/* 0.3.0 · tema Sobrio y movimiento */
+.check-guardado { width: 1em; height: 1em; vertical-align: -0.12em; margin-left: 2px; }
+/* Las filas aparecen al bajar (S1) y además se levantan y se presionan (2 y 3): una sola transición para ambas. */
+html.mv-js:not([data-movimiento="apagado"]) .inmueble.mv-aparece.mv-visto {
+  transition: opacity var(--dur-4) var(--ease-salida), translate var(--dur-3) var(--ease-salida),
+              scale var(--dur-1) var(--ease-salida), box-shadow var(--dur-2) ease;
+}

@@ -24,7 +24,11 @@ const ESTILOS = [
   { id: "tinta", nombre: "Tinta", muestra: ["#ffffff", "#111111", "#e4e3de", "#111111"],
     letra: "Montserrat, Nunito, sans-serif", peso: 800,
     fuentes: "family=Montserrat:wght@500;600;700;800&family=Nunito:wght@400;600;700;800" },
+  // Sobrio viene de la base común (js/apariencia.js): su letra va dentro de la app, sin Google Fonts.
+  window.Apariencia?.ESTILO_SOBRIO || { id: "sobrio", nombre: "Sobrio", muestra: ["#edf4fd", "#12161b", "#d4e6ff", "#ffffff"],
+    letra: "'Plus Jakarta Sans', system-ui, sans-serif", peso: 700, fuentes: null },
 ];
+const MV = () => window.Movimiento || null;
 function estiloCompartido() {
   try { const e = localStorage.getItem("apps:estilo"); if (ESTILOS.some((x) => x.id === e)) return e; } catch {}
   return "sereno";
@@ -106,9 +110,11 @@ function aplicarApariencia() {
   raiz.dataset.estilo = estilo.id;
   raiz.dataset.modo = modo;
   raiz.dataset.tema = modo === "claro" ? "claro" : "oscuro";
-  const href = `https://fonts.googleapis.com/css2?${estilo.fuentes}&display=swap`;
   const enlace = $("#fuentes-estilo");
-  if (enlace && enlace.href !== href) enlace.href = href;
+  if (enlace && estilo.fuentes) {
+    const href = `https://fonts.googleapis.com/css2?${estilo.fuentes}&display=swap`;
+    if (enlace.href !== href) enlace.href = href;
+  } else if (enlace) enlace.removeAttribute("href");
   const fondo = getComputedStyle(raiz).getPropertyValue("--bg").trim() || "#1a1d18";
   $('meta[name="theme-color"]').setAttribute("content", fondo);
   try {
@@ -242,7 +248,7 @@ function pintarRevisor() {
     <div class="revisor-fila">
       <span class="revisor-punto" data-tono="${t.tono}"></span>
       <div class="revisor-texto"><b>Revisor automático</b><span>${escapar(t.texto)}</span></div>
-      <button type="button" class="boton" id="boton-buscar" ${pedido ? "disabled" : ""}>${pedido ? "Buscando…" : "Buscar ahora"}</button>
+      <button type="button" class="boton mv-presiona" id="boton-buscar" ${pedido ? "disabled" : ""}>${pedido ? "Buscando…" : "Buscar ahora"}</button>
     </div>
     ${sinAvisos ? `<p class="revisor-aviso">Aún no configuras los avisos al celular. <button type="button" class="enlace" data-accion-app="ajustes-ntfy">Configurarlos</button></p>` : ""}`;
 }
@@ -302,10 +308,14 @@ function contarBuenasNuevas() {
 $("#pestanas").addEventListener("click", (e) => {
   const b = e.target.closest("[data-vista]");
   if (!b) return;
+  if (b.dataset.vista === vista) return;
+  const atras = VISTAS.indexOf(b.dataset.vista) < VISTAS.indexOf(vista);
   vista = b.dataset.vista;
   guardarPreferencia("vista", vista);
   if (location.hash) history.replaceState(null, "", location.pathname + location.search);
-  pintarVista();
+  const mv = MV();
+  if (mv) mv.transicion(pintarVista, { direccion: atras ? "atras" : "adelante" }).then(() => mv.entrada($(`#vista-${vista}`)));
+  else pintarVista();
 });
 
 // ---------- Ofertas ----------
@@ -343,7 +353,7 @@ function pintarExtra() {
 function cambiarExtra() {
   guardarPreferencia("filtros", extra);
   mostrar = 40;
-  pintarOfertas();
+  repintarOfertas();
 }
 $("#mas-filtros").addEventListener("click", (e) => {
   const b = e.target.closest("[data-valor]");
@@ -432,7 +442,7 @@ $("#chips-estratos").addEventListener("click", (e) => {
   else { const v = Number(b.dataset.estrato); if (estratosSel.has(v)) estratosSel.delete(v); else estratosSel.add(v); }
   guardarPreferencia("estratos", [...estratosSel]);
   mostrar = 40;
-  pintarOfertas();
+  repintarOfertas();
 });
 
 function pintarBarrios() {
@@ -451,7 +461,7 @@ function pintarBarrios() {
 function cambiarBarrios() {
   guardarPreferencia("barrios", [...barriosSel]);
   mostrar = 40;
-  pintarOfertas();
+  repintarOfertas();
 }
 $("#buscar-barrio").addEventListener("input", (e) => { textoBarrio = e.target.value; mostrar = 40; pintarOfertas(); });
 $("#buscar-barrio").addEventListener("keydown", (e) => {
@@ -491,12 +501,12 @@ function ordenar(l) {
 function pintarAvisosOfertas() {
   const partes = [];
   if (datos.fuente?.bloqueadoEn) {
-    partes.push(`<div class="aviso alerta"><p><b>Fincaraíz bloqueó la lectura automática</b> (${escapar(hace(datos.fuente.bloqueadoEn))}). Predio dejó de leerlo para no insistir. Lo que ya tenías sigue aquí.</p>
-      <button class="boton" data-accion-app="reintentar-fincaraiz">Intentar de nuevo en la próxima búsqueda</button></div>`);
+    partes.push(`<div class="aviso alerta mv-aviso"><p><b>Fincaraíz bloqueó la lectura automática</b> (${escapar(hace(datos.fuente.bloqueadoEn))}). Predio dejó de leerlo para no insistir. Lo que ya tenías sigue aquí.</p>
+      <button class="boton mv-presiona" data-accion-app="reintentar-fincaraiz">Intentar de nuevo en la próxima búsqueda</button></div>`);
   }
   if (!rangoDe(op)) {
-    partes.push(`<div class="aviso"><p>Dime tu rango de ${op === "venta" ? "compra" : "arriendo"} para marcar las buenas ofertas${op === "venta" ? " y avisarte" : ""}.</p>
-      <button class="boton primario" data-accion-app="ajustes-rangos">Poner mi rango</button></div>`);
+    partes.push(`<div class="aviso mv-aviso"><p>Dime tu rango de ${op === "venta" ? "compra" : "arriendo"} para marcar las buenas ofertas${op === "venta" ? " y avisarte" : ""}.</p>
+      <button class="boton mv-presiona primario" data-accion-app="ajustes-rangos">Poner mi rango</button></div>`);
   }
   if (!Object.keys(datos.inmuebles).length && configGithub()) {
     partes.push(`<p class="vacio">Aún no hay avisos. El revisor lee Fincaraíz cada lunes; toca <b>Buscar ahora</b> para la primera lectura (tarda unos minutos porque va despacio).</p>`);
@@ -530,6 +540,15 @@ function pintarOfertas() {
   $("#boton-mas").classList.toggle("oculto", l.length <= mostrar);
 }
 
+// Cambios que hace la persona (filtros, orden): la lista se reacomoda con movimiento si es corta.
+// Con muchas filas a la vista se repinta directo, para no medir cientos de elementos.
+function repintarOfertas() {
+  const l = $("#lista-inmuebles");
+  const mv = MV();
+  if (mv && l.children.length <= 80) mv.reordenar(l, pintarOfertas);
+  else pintarOfertas();
+}
+
 function fila(a) {
   const v = valoracion(a);
   const m = marcaDe(a.id);
@@ -545,7 +564,7 @@ function fila(a) {
   if (m.estado === "guardado") etiquetas.push(`<span class="etiqueta estado-guardado">Guardado</span>`);
   const nuevo = !m.estado && !m.vista && a.desde && diasDesde(a.desde) <= 7;
   const datosFila = [`${entero(a.m2)} m²`, a.hab != null ? `${a.hab} hab` : null, a.ban != null ? `${a.ban} ${a.ban === 1 ? "baño" : "baños"}` : null, a.gar ? "parqueadero" : null, a.est ? `estrato ${a.est}` : null].filter(Boolean).join(" · ");
-  return `<button type="button" class="inmueble ${nuevo ? "es-nuevo" : ""}" data-inmueble="${escapar(a.id)}">
+  return `<button type="button" class="inmueble mv-vivo mv-aparece ${nuevo ? "es-nuevo" : ""}" data-inmueble="${escapar(a.id)}" data-mv-id="${escapar(a.id)}">
     <span class="inmueble-cabeza">${nuevo ? `<span class="punto-nuevo" title="Nuevo esta semana"></span>` : ""}
       <span class="inmueble-lugar">${escapar(bonito(a.barrio) || nombreZona(a.zona))}</span>
       <span class="inmueble-precio">${escapar(plata(a.precio))}${a.op === "arriendo" ? "<small>/mes</small>" : ""}</span></span>
@@ -557,19 +576,19 @@ function fila(a) {
 $("#selector-op").addEventListener("click", (e) => {
   const b = e.target.closest("[data-op]");
   if (!b) return;
-  op = b.dataset.op; mostrar = 40; guardarPreferencia("op", op); pintarOfertas();
+  op = b.dataset.op; mostrar = 40; guardarPreferencia("op", op); repintarOfertas();
 });
 $("#selector-filtro").addEventListener("click", (e) => {
   const b = e.target.closest("[data-filtro]");
   if (!b) return;
-  filtro = b.dataset.filtro; mostrar = 40; guardarPreferencia("filtro", filtro); pintarOfertas();
+  filtro = b.dataset.filtro; mostrar = 40; guardarPreferencia("filtro", filtro); repintarOfertas();
 });
 $("#chips-zonas").addEventListener("click", (e) => {
   const b = e.target.closest("[data-zona]");
   if (!b) return;
-  zonaFiltro = b.dataset.zona; mostrar = 40; guardarPreferencia("zona", zonaFiltro); pintarOfertas();
+  zonaFiltro = b.dataset.zona; mostrar = 40; guardarPreferencia("zona", zonaFiltro); repintarOfertas();
 });
-$("#orden").addEventListener("change", (e) => { orden = e.target.value; guardarPreferencia("orden", orden); pintarOfertas(); });
+$("#orden").addEventListener("change", (e) => { orden = e.target.value; guardarPreferencia("orden", orden); repintarOfertas(); });
 $("#boton-mas").addEventListener("click", () => { mostrar += 40; pintarOfertas(); });
 $("#lista-inmuebles").addEventListener("click", (e) => {
   const b = e.target.closest("[data-inmueble]");
@@ -654,12 +673,12 @@ function pintarInmueble(id) {
   partes.push(`<label class="campo"><span>Notas</span><textarea id="nota-inmueble" rows="2" placeholder="Lo que viste al llamar o visitar…">${escapar(m.nota || "")}</textarea></label>`);
   $("#cuerpo-inmueble").innerHTML = partes.join("");
   const enlaces = [];
-  if (a.link) enlaces.push(`<a class="boton" href="${escapar(SITIO + a.link)}" target="_blank" rel="noopener">Ver en Fincaraíz</a>`);
-  if (a.lat != null && a.lon != null) enlaces.push(`<a class="boton" href="https://www.openstreetmap.org/?mlat=${a.lat}&mlon=${a.lon}#map=16/${a.lat}/${a.lon}" target="_blank" rel="noopener">Mapa</a>`);
+  if (a.link) enlaces.push(`<a class="boton mv-presiona" href="${escapar(SITIO + a.link)}" target="_blank" rel="noopener">Ver en Fincaraíz</a>`);
+  if (a.lat != null && a.lon != null) enlaces.push(`<a class="boton mv-presiona" href="https://www.openstreetmap.org/?mlat=${a.lat}&mlon=${a.lon}#map=16/${a.lat}/${a.lon}" target="_blank" rel="noopener">Mapa</a>`);
   $("#pie-inmueble").innerHTML = `${enlaces.join("")}<span class="espaciador"></span>
-    <button type="button" class="boton" data-marcar="descartado" aria-pressed="${m.estado === "descartado"}">${m.estado === "descartado" ? "Descartado" : "Descartar"}</button>
-    <button type="button" class="boton ${m.estado === "guardado" ? "" : "primario"}" data-marcar="guardado" aria-pressed="${m.estado === "guardado"}">${m.estado === "guardado" ? "Guardado ✓" : "Guardar"}</button>
-    <button type="button" class="boton" data-cerrar>Cerrar</button>`;
+    <button type="button" class="boton mv-presiona" data-marcar="descartado" aria-pressed="${m.estado === "descartado"}">${m.estado === "descartado" ? "Descartado" : "Descartar"}</button>
+    <button type="button" class="boton mv-presiona ${m.estado === "guardado" ? "" : "primario"}" data-marcar="guardado" aria-pressed="${m.estado === "guardado"}">${m.estado === "guardado" ? `Guardado ${checkGuardado(id)}` : "Guardar"}</button>
+    <button type="button" class="boton mv-presiona" data-cerrar>Cerrar</button>`;
 }
 $("#dialogo-inmueble").addEventListener("click", (e) => {
   const ver = e.target.closest("[data-ver]");
@@ -671,10 +690,17 @@ $("#dialogo-inmueble").addEventListener("click", (e) => {
   if (!m.estado) delete m.estado;
   datos.marcas[abierto] = m;
   guardar();
-  if (m.estado === "guardado") mostrarToast("Guardado · te aviso si baja de precio");
+  if (m.estado === "guardado") { mostrarToast("Guardado · te aviso si baja de precio"); trazoGuardado = abierto; }
   pintarInmueble(abierto);
   pintarOfertas();
 });
+// El check de «Guardado» se dibuja solo la vez que lo guardas; al repintar ya aparece hecho.
+let trazoGuardado = null;
+function checkGuardado(id) {
+  const dibujar = trazoGuardado === id;
+  trazoGuardado = null;
+  return `<svg class="check-guardado" viewBox="0 0 16 16" aria-hidden="true"><path ${dibujar ? 'class="mv-trazo" pathLength="1" ' : ""}d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
 let temporizadorNota;
 $("#dialogo-inmueble").addEventListener("input", (e) => {
   if (e.target.id !== "nota-inmueble" || !abierto) return;
@@ -720,11 +746,11 @@ function pintarMercado() {
     const ult = serie.at(-1);
     if (!ult) {
       const motivo = e?.reconocida === false ? "Fincaraíz no reconoce esta zona; revisa cómo está escrita en Ajustes." : e?.error ? e.error : "Aún sin datos: se lee en la próxima búsqueda.";
-      return `<article class="tarjeta zona"><h3>${escapar(z.nombre)}</h3><p class="vacio-chico">${escapar(motivo)}</p></article>`;
+      return `<article class="tarjeta zona mv-aparece"><h3>${escapar(z.nombre)}</h3><p class="vacio-chico">${escapar(motivo)}</p></article>`;
     }
     const c4 = cambio(serie, "venta", 4), c52 = cambio(serie, "venta", 52);
     const tendencia = [c4 ? `${c4.v >= 0 ? "+" : "−"}${pct(Math.abs(c4.v), 1)} en un mes` : null, c52 ? `${c52.v >= 0 ? "+" : "−"}${pct(Math.abs(c52.v), 1)} en un año` : null].filter(Boolean).join(" · ");
-    return `<article class="tarjeta zona">
+    return `<article class="tarjeta zona mv-aparece">
       <h3>${escapar(z.nombre)} <span class="sutil">· ${escapar(fechaCorta(ult.f))}</span></h3>
       <div class="cifras">
         ${ult.venta ? `<div><span>Venta</span><b>${escapar(porM2(ult.venta.med, "venta"))}</b><small>la mitad entre ${escapar(porM2(ult.venta.p25, "venta"))} y ${escapar(porM2(ult.venta.p75, "venta"))} · ${entero(ult.venta.n)} avisos</small></div>` : ""}
@@ -777,14 +803,14 @@ function pintarEstadoSync(e, mensaje) {
   b.title = mensaje || TEXTO_SYNC[e] || "";
   const avisos = $("#avisos");
   if (e === ESTADOS.ERROR) {
-    avisos.innerHTML = `<div class="aviso alerta"><p><b>No se pudo sincronizar.</b> ${escapar(mensaje)}</p>
-      <button class="boton" data-accion-app="reintentar">Reintentar</button></div>`;
+    avisos.innerHTML = `<div class="aviso alerta mv-aviso"><p><b>No se pudo sincronizar.</b> ${escapar(mensaje)}</p>
+      <button class="boton mv-presiona" data-accion-app="reintentar">Reintentar</button></div>`;
   } else if (e === ESTADOS.BLOQUEADO) {
-    avisos.innerHTML = `<div class="aviso alerta"><p>${escapar(mensaje || "Escribe tu contraseña de cifrado para sincronizar en este dispositivo.")}</p>
-      <button class="boton primario" data-accion-app="desbloquear">Escribir contraseña</button></div>`;
+    avisos.innerHTML = `<div class="aviso alerta mv-aviso"><p>${escapar(mensaje || "Escribe tu contraseña de cifrado para sincronizar en este dispositivo.")}</p>
+      <button class="boton mv-presiona primario" data-accion-app="desbloquear">Escribir contraseña</button></div>`;
   } else if (e === ESTADOS.SIN_CONFIGURAR) {
-    avisos.innerHTML = `<div class="aviso"><p>Para que el revisor lea Fincaraíz cada semana, compare precios y te avise al celular, conecta tu repo privado <b>predio-datos</b>.</p>
-      <button class="boton primario" data-accion-app="conectar">Conectar</button></div>`;
+    avisos.innerHTML = `<div class="aviso mv-aviso"><p>Para que el revisor lea Fincaraíz cada semana, compare precios y te avise al celular, conecta tu repo privado <b>predio-datos</b>.</p>
+      <button class="boton mv-presiona primario" data-accion-app="conectar">Conectar</button></div>`;
   } else avisos.innerHTML = "";
   if ($("#dialogo-ajustes").open) { pintarAjustesSync(); pintarAjustesRevisor(); }
   pintarRevisor();
@@ -794,12 +820,12 @@ let temporizadorToast;
 function mostrarToast(texto, { largo = false } = {}) {
   document.querySelector(".toast")?.remove();
   const t = document.createElement("div");
-  t.className = "toast";
+  t.className = "toast mv-aviso";
   t.setAttribute("role", "status");
   t.innerHTML = `<span>${escapar(texto)}</span>`;
   (document.querySelector("dialog[open]") || document.body).append(t);
   clearTimeout(temporizadorToast);
-  temporizadorToast = setTimeout(() => t.remove(), largo ? 7000 : 3500);
+  temporizadorToast = setTimeout(() => (MV() ? MV().quitar(t) : t.remove()), largo ? 7000 : 3500);
 }
 
 // ---------- clics generales ----------
@@ -856,6 +882,11 @@ async function abrirAjustes() {
 
 function pintarAjustesApariencia() {
   for (const b of $("#opciones-tema").children) b.setAttribute("aria-pressed", String(b.dataset.tema === temaDispositivo()));
+  $("#seccion-tono").classList.toggle("oculto", datos.ajustes.estilo !== "sobrio" || !window.Apariencia);
+  if (window.Apariencia) {
+    window.Apariencia.pintarTonos($("#opciones-tono"), () => aplicarApariencia());
+    window.Apariencia.pintarMovimiento($("#opciones-movimiento"));
+  }
   $("#opciones-estilo").innerHTML = ESTILOS.map((x) => `<button type="button" class="estilo-opcion" data-estilo="${x.id}" aria-pressed="${x.id === datos.ajustes.estilo}">
     <span class="mini" style="background:${x.muestra[0]}" aria-hidden="true"><i style="background:${x.muestra[1]}"></i><i style="background:${x.muestra[2]}"></i><i style="background:${x.muestra[3]}"></i></span>
     <span class="nombre-estilo" style="font-family:${x.letra};font-weight:${x.peso}">${x.nombre}</span></button>`).join("");
@@ -864,17 +895,22 @@ $("#opciones-tema").addEventListener("click", (e) => {
   const b = e.target.closest("[data-tema]");
   if (!b) return;
   try { localStorage.setItem(K_TEMA, b.dataset.tema); } catch {}
-  aplicarApariencia();
+  conCirculo(e, aplicarApariencia);
   pintarAjustesApariencia();
 });
 $("#opciones-estilo").addEventListener("click", (e) => {
   const b = e.target.closest("[data-estilo]");
   if (!b) return;
   datos.ajustes.estilo = b.dataset.estilo;
-  aplicarApariencia();
+  conCirculo(e, aplicarApariencia);
   pintarAjustesApariencia();
   guardar();
 });
+
+// El color nuevo se extiende en círculo desde el botón que tocaste (si el movimiento está en Completo).
+function conCirculo(evento, cambio) {
+  if (MV()) MV().cambiarTema(evento, cambio); else cambio();
+}
 
 // --- zonas ---
 function estadoZona(z) {
@@ -893,8 +929,8 @@ function pintarAjustesZonas() {
     return `<div class="fuente-fila" data-zona-i="${i}">
       <div class="fuente-texto"><b>${escapar(z.nombre)}</b><span class="sutil ${e.tono === "alerta" ? "texto-alerta" : ""}">${escapar(e.texto)}</span></div>
       <div class="fuente-botones">
-        <button type="button" class="boton boton-chico" data-zona-pausa>${z.activa === false ? "Reanudar" : "Pausar"}</button>
-        <button type="button" class="boton boton-chico fantasma" data-zona-quitar title="Quitar">✕</button>
+        <button type="button" class="boton mv-presiona boton-chico" data-zona-pausa>${z.activa === false ? "Reanudar" : "Pausar"}</button>
+        <button type="button" class="boton mv-presiona boton-chico fantasma" data-zona-quitar title="Quitar">✕</button>
       </div></div>`;
   }).join("") || `<p class="vacio">Sin zonas. Agrega al menos una.</p>`;
 }
@@ -1052,17 +1088,17 @@ function pintarAjustesSync() {
   const botones = $("#botones-sync");
   if (!c) {
     info.textContent = "No está conectada: el revisor no puede leer por ti ni guardar lo que encuentra.";
-    botones.innerHTML = `<button class="boton primario" data-accion-app="conectar">Conectar con GitHub</button>`;
+    botones.innerHTML = `<button class="boton mv-presiona primario" data-accion-app="conectar">Conectar con GitHub</button>`;
     return;
   }
   const cuandoSync = sync.ultimaSincronizacion ? new Date(sync.ultimaSincronizacion).toLocaleString("es-CO") : "aún no";
   info.innerHTML = `Conectada a <code>${escapar(c.usuario)}/${escapar(c.repo)}</code> · ${escapar(TEXTO_SYNC[sync.estado])} · última sincronización: ${escapar(cuandoSync)}`;
   botones.innerHTML = `
-    <button class="boton" data-accion-app="sincronizar-ya">Sincronizar ahora</button>
-    ${sync.estado === ESTADOS.BLOQUEADO ? `<button class="boton" data-accion-app="desbloquear">Escribir contraseña</button>` : ""}
-    <button class="boton" data-accion-app="conectar">Cambiar conexión</button>
-    <button class="boton" data-accion-app="olvidar-clave">Olvidar contraseña aquí</button>
-    <button class="boton peligro" data-accion-app="desconectar">Desconectar</button>`;
+    <button class="boton mv-presiona" data-accion-app="sincronizar-ya">Sincronizar ahora</button>
+    ${sync.estado === ESTADOS.BLOQUEADO ? `<button class="boton mv-presiona" data-accion-app="desbloquear">Escribir contraseña</button>` : ""}
+    <button class="boton mv-presiona" data-accion-app="conectar">Cambiar conexión</button>
+    <button class="boton mv-presiona" data-accion-app="olvidar-clave">Olvidar contraseña aquí</button>
+    <button class="boton mv-presiona peligro" data-accion-app="desconectar">Desconectar</button>`;
 }
 
 // ---------- conectar / contraseña ----------
