@@ -1,0 +1,51 @@
+# Predio · el revisor. Corre cada lunes a las 5:23 a. m. de Bogotá (10:23 UTC) y cuando tocas «Buscar ahora».
+# Lee Fincaraíz despacio (una página cada 6 s, respetando su robots.txt), compara precios y te avisa por ntfy.
+# Necesita dos secretos del repositorio (Settings → Secrets and variables → Actions):
+#   PREDIO_TOKEN  el token de la app (Contents: Read and write sobre predio-datos)
+#   PREDIO_CLAVE  tu contraseña de cifrado de Predio
+name: Revisor
+
+on:
+  schedule:
+    - cron: "23 10 * * 1"
+  workflow_dispatch:
+    inputs:
+      pedido:
+        description: "Lo usa la app para saber cuándo terminó la búsqueda"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: revisor
+  cancel-in-progress: false
+
+jobs:
+  revisor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            js
+            revisor
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Leer, comparar y avisar
+        run: node revisor/recolectar.mjs
+        env:
+          PREDIO_TOKEN: ${{ secrets.PREDIO_TOKEN }}
+          PREDIO_CLAVE: ${{ secrets.PREDIO_CLAVE }}
+          PREDIO_DATOS: ${{ github.repository_owner }}/predio-datos
+          PREDIO_PEDIDO: ${{ inputs.pedido }}
+      # GitHub apaga los horarios de los repos públicos tras 60 días sin actividad: se reactiva solo.
+      - name: Mantener el horario activo
+        if: github.event_name == 'schedule'
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/revisor.yml/enable" >/dev/null || true
+        env:
+          GH_TOKEN: ${{ github.token }}

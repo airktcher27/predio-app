@@ -1,0 +1,103 @@
+/* Predio · lo propio de esta app (la base está en estilos.css y los colores en temas.css). */
+
+.vacio { color: var(--texto-3); font-size: 14px; padding: 10px 2px; }
+.vacio-chico { color: var(--texto-3); font-size: 13.5px; margin: 6px 0 0; }
+.boton-chico { padding: 4px 10px; font-size: 13px; }
+.fantasma { background: transparent; border-color: transparent; }
+.titulo-dialogo { font-family: var(--font-display); font-size: 19px; margin: 0 0 4px; overflow-wrap: anywhere; }
+.texto-alerta { color: var(--riesgo); }
+
+/* ----- Ofertas ----- */
+.barra-ofertas { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+.chips-zonas { margin: 0 0 10px; }
+.chips-zonas .chip { font-size: 12.5px; padding: 3px 10px; }
+.pie-lista { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+#resumen-lista { font-size: 13px; color: var(--texto-3); }
+.lista-inmuebles { display: flex; flex-direction: column; gap: 8px; }
+.inmueble {
+  border: 1px solid var(--borde); background: var(--superficie); border-radius: var(--radio); padding: 12px 14px;
+  display: flex; flex-direction: column; gap: 5px; width: 100%; text-align: left; cursor: pointer; color: inherit; font: inherit;
+}
+.inmueble:hover { border-color: color-mix(in srgb, var(--acento) 60%, var(--borde)); }
+.inmueble.es-nuevo { border-color: color-mix(in srgb, var(--acento) 55%, var(--borde)); box-shadow: inset 4px 0 0 var(--acento); }
+.inmueble-cabeza { display: flex; align-items: baseline; gap: 8px; }
+.punto-nuevo { width: 9px; height: 9px; border-radius: 50%; background: var(--acento); flex-shrink: 0; transform: translateY(-1px); }
+.inmueble-lugar { flex: 1; min-width: 0; font-weight: 700; font-size: 15.5px; font-family: var(--font-display); overflow-wrap: anywhere; }
+.inmueble-precio { font-weight: 800; font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.inmueble-precio small { font-weight: 600; font-size: 12px; color: var(--texto-3); }
+.inmueble-meta { font-size: 12.5px; color: var(--texto-3); }
+.etiquetas { display: flex; gap: 5px; flex-wrap: wrap; }
+.etiqueta {
+  font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap;
+  background: var(--superficie-2); color: var(--texto-2);
+}
+.etiqueta.buena { background: var(--bien); color: var(--sobre-acento); }
+.etiqueta.rebaja { background: color-mix(in srgb, var(--acento) 22%, transparent); color: var(--texto); }
+.etiqueta.urgente { background: color-mix(in srgb, var(--riesgo) 18%, transparent); color: var(--texto); }
+.etiqueta.estado-guardado { background: var(--acento); color: var(--sobre-acento); }
+#boton-mas { margin: 12px auto 0; display: block; }
+
+/* ----- Detalle ----- */
+#cuerpo-inmueble h3 { font-size: 15px; margin: 16px 0 6px; }
+.valoracion { border: 1px solid var(--borde); background: var(--superficie-2); border-radius: var(--radio-chico); padding: 10px 12px; margin: 10px 0; font-size: 14px; }
+.valoracion p { margin: 0 0 4px; }
+.valoracion p:last-child { margin-bottom: 0; }
+.valoracion.es-buena { background: color-mix(in srgb, var(--bien) 16%, var(--superficie)); border-color: color-mix(in srgb, var(--bien) 50%, var(--borde)); }
+.valoracion-cifra { font-size: 15.5px; }
+.valoracion-cifra b { font-family: var(--font-display); font-size: 22px; }
+.renta { font-size: 14px; margin: 8px 0; }
+.datos-clave { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; font-size: 14px; margin: 10px 0; }
+.datos-clave dt { color: var(--texto-3); }
+.datos-clave dd { margin: 0; overflow-wrap: anywhere; }
+.historial { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; font-size: 14px; }
+.historial li { display: flex; gap: 10px; align-items: baseline; }
+.historial li > span:first-child { color: var(--texto-3); min-width: 78px; }
+.historial .baja { color: var(--bien); font-weight: 700; font-size: 13px; }
+.historial .sube { color: var(--riesgo); font-weight: 700; font-size: 13px; }
+.parecidos { margin: 0; padding-left: 18px; font-size: 13.5px; display: flex; flex-direction: column; gap: 3px; }
+#pie-inmueble { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+#pie-inmueble a.boton { text-decoration: none; }
+#pie-inmueble [aria-pressed="true"] { color: var(--acento); border-color: var(--acento); }
+#nota-inmueble { width: 100%; }
+
+/* ----- Mercado ----- */
+.tarjetas-mercado { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.tarjeta { border: 1px solid var(--borde); background: var(--superficie); border-radius: var(--radio); padding: 14px 16px; }
+.tarjeta.zona h3 { font-family: var(--font-display); font-size: 17px; margin: 0 0 8px; }
+.tarjeta.zona h3 .sutil { font-size: 12.5px; font-family: inherit; font-weight: 400; }
+.cifras { display: flex; flex-direction: column; gap: 8px; }
+.cifras div { display: flex; flex-direction: column; }
+.cifras span { font-size: 12px; color: var(--texto-3); text-transform: uppercase; letter-spacing: 0.05em; }
+.cifras b { font-size: 18px; font-variant-numeric: tabular-nums; }
+.cifras small { font-size: 12.5px; color: var(--texto-3); }
+.linea { width: 100%; height: 48px; margin: 10px 0 2px; color: var(--acento); display: block; }
+.tarjeta.zona > p.sutil { margin: 0; font-size: 12.5px; }
+.referencias { margin-top: 16px; font-size: 13.5px; }
+.referencias ul { margin: 6px 0 0; padding-left: 18px; }
+
+/* ----- Ajustes ----- */
+.lista-zonas { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+.fuente-fila { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; border: 1px solid var(--borde); border-radius: var(--radio-chico); padding: 9px 11px; }
+.fuente-texto { display: flex; flex-direction: column; gap: 2px; min-width: 0; font-size: 14px; }
+.fuente-texto .sutil { font-size: 12.5px; overflow-wrap: anywhere; }
+.fuente-botones { display: flex; gap: 4px; flex-shrink: 0; }
+.rangos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+/* ----- Gatitos y Tinta ----- */
+:is(html[data-estilo="gatitos"], html[data-estilo="tinta"]) :is(.inmueble, .tarjeta, .fuente-fila, .valoracion) { border: var(--contorno); border-radius: 20px; }
+:is(html[data-estilo="gatitos"], html[data-estilo="tinta"]) .inmueble.es-nuevo { box-shadow: 5px 5px 0 var(--line); }
+:is(html[data-estilo="gatitos"], html[data-estilo="tinta"]) .etiqueta { border: 2px solid var(--line); }
+
+@media (max-width: 560px) {
+  .rangos { grid-template-columns: 1fr; }
+  .inmueble-precio { font-size: 15px; }
+}
+
+/* ----- Controles de Ofertas ----- */
+.controles { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+.cabeza-sub { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.resumen-lista { margin: 0; font-size: 13px; color: var(--texto-3); }
+.orden { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.botones-fila.centro { justify-content: center; }
+.referencias h3 { font-size: 15px; margin: 0 0 4px; }
+.lista-enlaces { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; display: flex; flex-direction: column; gap: 4px; }

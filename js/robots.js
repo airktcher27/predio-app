@@ -1,4 +1,4 @@
-// Lector sencillo de robots.txt: grupos por User-agent, Allow/Disallow con * y $.
+// Lector sencillo de robots.txt: grupos por User-agent, Allow/Disallow con * y $ (gana la regla más larga).
 export function parsearRobots(texto) {
   const grupos = [];
   let actual = null, ultimaFueAgente = false;

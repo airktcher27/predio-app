@@ -1,12 +1,44 @@
-# Rastreador de apartamentos en Bogotá: fase 0
+# Predio
 
-Sondeo de fuentes desde GitHub Actions. Ejecuta "Fase 0 - sondeo de fuentes" a mano y revisa `informe-fase0.json`.
+Ofertas de venta y arriendo de apartamentos en tus zonas de Bogotá, comparadas con sus parecidos para saber cuándo un precio es bueno.
 
-- Mercado Libre: API oficial, categoría Inmuebles (MCO1459). Prueba sin token y, si existen los secretos ML_APP_ID y ML_APP_SECRET, con token de aplicación.
-- Catastro Bogotá: servicio REST del valor de referencia por m² de terreno por manzana.
-- Datos Abiertos Bogotá: recursos del conjunto "Predios Bogotá D.C."
+- **Ofertas:** cada aviso se compara con los apartamentos parecidos de la misma zona (mismo estrato, tamaño, habitaciones, antigüedad y parqueadero; si hay pocos, se va abriendo la comparación y lo dice). Marca como **buena oferta** lo que está al menos un 12 % por debajo (puedes cambiar ese porcentaje), descarta lo sospechosamente barato (remates, cuota parte, errores), junta los avisos repetidos por varias inmobiliarias y calcula la rentabilidad bruta si lo arrendaras.
+- **Mercado:** precio por m² pedido en cada zona, semana a semana, con la rentabilidad típica y enlaces a los índices oficiales (DANE, Banco de la República) y al valor de referencia del suelo de Catastro.
+- **Avisos al celular (ntfy):** buenas ofertas nuevas dentro de tu rango y rebajas de lo que guardaste.
+- **Zonas editables:** agrega o pausa barrios y localidades en Ajustes.
+- **CSV:** descarga todos los avisos para analizarlos en una hoja de cálculo.
 
-No se recogen Ciencuadras ni Metrocuadrado (sus términos o su robots.txt no lo permiten). Fincaraíz: solo páginas que su robots.txt permite, pocas y con pausas; si responde con bloqueo o verificación, se detiene.
-No se guardan datos personales de vendedores.
+Tus datos (zonas, rangos, guardados, notas y avisos leídos) viajan cifrados a tu repo privado `predio-datos`. Este repo solo tiene el código: tu presupuesto nunca está aquí.
 
-`ajustes.json` guarda tus zonas (puedes agregar más barrios o localidades) y tus rangos de compra y arriendo.
+## Cómo lee Fincaraíz
+
+El revisor (`.github/workflows/revisor.yml`) corre cada lunes a las 5:23 a. m. de Bogotá y cuando tocas **Buscar ahora**. Va despacio y con cuidado:
+
+- Respeta el `robots.txt` del sitio y se identifica como Predio.
+- Lee una página cada 6 segundos, y cada zona como mucho una vez cada 3 días.
+- Guarda solo datos del inmueble (precio, área, estrato, barrio, ubicación aproximada). Nunca descripción, dirección exacta ni datos de quien publica.
+- Si el sitio bloquea (captcha o acceso denegado), para, te avisa y no vuelve a intentar hasta que se lo pidas en la app.
+
+Ciencuadras y Metrocuadrado no se leen: sus condiciones o su robots.txt no lo permiten.
+
+## Puesta en marcha
+
+1. Haz público este repo (Settings → General → Danger Zone → Change visibility) y activa GitHub Pages (Settings → Pages → Deploy from a branch → `main` / root).
+2. Crea un token *fine-grained* (github.com/settings/personal-access-tokens) con acceso a `predio-datos` y `predio-app`:
+   - **Contents: Read and write** sobre `predio-datos`.
+   - **Actions: Read and write** sobre `predio-app` (para el botón «Buscar ahora»).
+3. Abre la app, toca **Conectar**, pega el token y crea tu contraseña de cifrado.
+4. En `predio-app` → Settings → Secrets and variables → Actions crea `PREDIO_TOKEN` (el mismo token) y `PREDIO_CLAVE` (tu contraseña de cifrado).
+5. En Ajustes → Qué buscas escribe tu rango de compra y de arriendo (en millones).
+6. En Ajustes → Avisos al celular toca **Generar mi tema**, suscríbete a ese tema en la app ntfy y toca **Probar aviso**.
+7. Toca **Buscar ahora**. La primera lectura tarda alrededor de media hora porque va despacio.
+
+## Pruebas
+
+```
+npm test
+```
+
+## Novedades de la 0.1.0 · Predio
+
+- Primera versión: Ofertas, Mercado, zonas editables, puntaje de buena oferta, rentabilidad, valor de suelo de Catastro, avisos por ntfy y CSV.

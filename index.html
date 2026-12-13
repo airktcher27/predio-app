@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="es" data-estilo="sereno" data-modo="oscuro" data-tema="oscuro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Predio</title>
+  <meta name="theme-color" content="#1a1d18">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icono-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" id="fuentes-estilo" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Manrope:wght@400;500;600;700&display=swap">
+  <script>
+    // Aplica estilo y modo antes de pintar para que no parpadee. "negro" es el oscuro con fondo negro puro (OLED).
+    try {
+      const FUENTES = {
+        sereno: "family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Manrope:wght@400;500;600;700",
+        daylight: "family=Outfit:wght@300;400;500;600",
+        panel: "family=Space+Grotesk:wght@400;500;600;700&family=DotGothic16",
+        gatitos: "family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800",
+        tinta: "family=Montserrat:wght@500;600;700;800&family=Nunito:wght@400;600;700;800",
+      };
+      const a = JSON.parse(localStorage.getItem("predio:apariencia") || "{}");
+      const raiz = document.documentElement;
+      const pedido = a.estilo || localStorage.getItem("apps:estilo");
+      const estilo = FUENTES[pedido] ? pedido : "sereno";
+      const modo = a.tema === "claro" || a.tema === "oscuro" || a.tema === "negro" ? a.tema
+        : (matchMedia("(prefers-color-scheme: light)").matches ? "claro" : "oscuro");
+      raiz.dataset.estilo = estilo;
+      raiz.dataset.modo = modo;
+      raiz.dataset.tema = modo === "claro" ? "claro" : "oscuro";
+      document.getElementById("fuentes-estilo").href = "https://fonts.googleapis.com/css2?" + FUENTES[estilo] + "&display=swap";
+      if (a.fondo) document.querySelector('meta[name="theme-color"]').setAttribute("content", a.fondo);
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="css/temas.css?v=0.1.0">
+  <link rel="stylesheet" href="css/estilos.css?v=0.1.0">
+  <link rel="stylesheet" href="css/predio.css?v=0.1.0">
+  <link rel="stylesheet" href="css/gatitos.css?v=0.1.0">
+</head>
+<body>
+  <header class="barra">
+    <div class="marca">
+      <span class="marca-icono" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h13V10" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><rect x="10" y="13.5" width="4" height="6" fill="currentColor"/></svg></span>
+      <span class="marca-texto">Predio</span>
+    </div>
+    <div class="espaciador"></div>
+    <button id="boton-sync" class="boton fantasma estado-sync" data-estado="sin-configurar" title="Sincronización">
+      <span class="punto"></span><span class="texto">Sin conectar</span>
+    </button>
+    <button id="boton-ajustes" class="boton boton-icono" title="Ajustes" aria-label="Ajustes">⚙︎</button>
+  </header>
+
+  <main>
+    <div id="avisos"></div>
+
+    <section id="revisor" class="revisor" aria-live="polite"></section>
+
+    <nav class="pestanas-vista" id="pestanas" aria-label="Secciones">
+      <button type="button" data-vista="ofertas">Ofertas <span class="insignia oculto" id="insignia-ofertas"></span></button>
+      <button type="button" data-vista="mercado">Mercado</button>
+    </nav>
+
+    <!-- Ofertas -->
+    <section id="vista-ofertas">
+      <div id="avisos-ofertas"></div>
+      <div class="controles">
+        <div class="segmentado" id="selector-op">
+          <button type="button" data-op="venta">Compra</button>
+          <button type="button" data-op="arriendo">Arriendo</button>
+        </div>
+        <div class="segmentado" id="selector-filtro">
+          <button type="button" data-filtro="buenas">Buenas ofertas</button>
+          <button type="button" data-filtro="rango">En mi rango</button>
+          <button type="button" data-filtro="guardados">Guardados</button>
+          <button type="button" data-filtro="todos">Todos</button>
+        </div>
+      </div>
+      <div class="chips chips-zonas" id="chips-zonas"></div>
+      <div class="cabeza-sub">
+        <p class="resumen-lista" id="resumen-lista"></p>
+        <label class="orden"><span class="sutil">Ordenar por</span>
+          <select id="orden" class="selector">
+            <option value="descuento">Más barato que sus parecidos</option>
+            <option value="precio">Precio más bajo</option>
+            <option value="ppm">Precio por m² más bajo</option>
+            <option value="rentabilidad">Mejor rentabilidad</option>
+            <option value="nuevos">Recién publicados</option>
+            <option value="m2">Más grande</option>
+          </select></label>
+      </div>
+      <div id="lista-inmuebles" class="lista-inmuebles"></div>
+      <div class="botones-fila centro"><button type="button" class="boton oculto" id="boton-mas">Ver más</button></div>
+    </section>
+
+    <!-- Mercado -->
+    <section id="vista-mercado" class="oculto">
+      <p class="ayuda" style="margin-top:0">Precio por m² pedido en los avisos de cada zona, semana a semana (mediana, y entre qué valores está la mitad del medio). Son precios de oferta, no de cierre: en Bogotá suele negociarse algo por debajo.</p>
+      <div id="tarjetas-mercado" class="tarjetas-mercado"></div>
+      <div class="tarjeta referencias">
+        <h3>Referencias oficiales</h3>
+        <ul class="lista-enlaces">
+          <li><a href="https://www.dane.gov.co/index.php/estadisticas-por-tema/precios-y-costos/indice-de-precios-de-vivienda-nueva-ipvn" target="_blank" rel="noopener">DANE · Índice de precios de vivienda nueva (trimestral)</a></li>
+          <li><a href="https://www.banrep.gov.co/es/estadisticas/indice-precios-vivienda-usada-ipvu" target="_blank" rel="noopener">Banco de la República · Índice de precios de vivienda usada</a></li>
+          <li><a href="https://mapas.bogota.gov.co/" target="_blank" rel="noopener">Mapas Bogotá · valor de referencia del suelo por manzana</a></li>
+        </ul>
+      </div>
+      <div class="botones-fila">
+        <button type="button" class="boton" id="boton-csv">Descargar los avisos (CSV)</button>
+      </div>
+      <p class="ayuda">El CSV trae cada aviso que Predio sigue, con su precio, área, estrato y cuánto se aleja de sus parecidos, para analizarlo en una hoja de cálculo.</p>
+    </section>
+  </main>
+
+  <!-- Detalle de un inmueble -->
+  <dialog id="dialogo-inmueble" class="dialogo-ancho">
+    <div class="dialogo-cuerpo" id="cuerpo-inmueble"></div>
+    <div class="dialogo-pie" id="pie-inmueble"></div>
+  </dialog>
+
+  <!-- Ajustes -->
+  <dialog id="dialogo-ajustes" class="dialogo-ancho">
+    <div class="dialogo-cuerpo">
+      <h2>Ajustes</h2>
+      <div class="ajustes-seccion">
+        <h3>Zonas</h3>
+        <p class="ayuda" style="margin-top:0">Barrios o localidades de Bogotá, escritos como en Fincaraíz (por ejemplo «Niza», «Cedritos», «Usaquén»). Una zona nueva se lee en la próxima búsqueda.</p>
+        <div id="lista-zonas" class="lista-zonas"></div>
+        <form id="form-zona" class="con-boton">
+          <input type="text" name="nombre" placeholder="Agregar barrio o localidad" maxlength="50" autocomplete="off" required>
+          <button type="submit" class="boton primario">Agregar</button>
+        </form>
+      </div>
+      <div class="ajustes-seccion">
+        <h3>Qué buscas</h3>
+        <form id="form-rangos">
+          <div class="fila-campos">
+            <label class="campo"><span>Compra desde <span class="sutil">(millones)</span></span><input type="text" name="compraMin" inputmode="decimal" autocomplete="off"></label>
+            <label class="campo"><span>Compra hasta <span class="sutil">(millones)</span></span><input type="text" name="compraMax" inputmode="decimal" autocomplete="off"></label>
+          </div>
+          <div class="fila-campos">
+            <label class="campo"><span>Arriendo desde <span class="sutil">(millones al mes)</span></span><input type="text" name="arriendoMin" inputmode="decimal" autocomplete="off"></label>
+            <label class="campo"><span>Arriendo hasta <span class="sutil">(millones al mes)</span></span><input type="text" name="arriendoMax" inputmode="decimal" autocomplete="off"></label>
+          </div>
+          <label class="campo"><span>Buena oferta si está al menos este porcentaje por debajo de sus parecidos</span>
+            <span class="con-unidad"><input type="number" name="umbral" min="5" max="40" step="1"> %</span></label>
+          <label class="casilla"><input type="checkbox" name="avisarCompra"> Avisarme al celular de buenas ofertas de compra</label>
+          <label class="casilla"><input type="checkbox" name="avisarArriendo"> Avisarme también de buenos arriendos</label>
+        </form>
+        <p class="ayuda">Tu rango se guarda cifrado; no queda en el código de la app.</p>
+      </div>
+      <div class="ajustes-seccion">
+        <h3>Avisos al celular (ntfy)</h3>
+        <form id="form-ntfy" class="form-ntfy">
+          <div class="fila-campos">
+            <label class="campo"><span>Servidor</span><input type="url" name="servidor" placeholder="https://ntfy.sh" autocapitalize="off" spellcheck="false"></label>
+            <label class="campo"><span>Tema</span>
+              <span class="con-boton"><input type="text" name="tema" autocapitalize="off" spellcheck="false" autocomplete="off"><button type="button" class="boton" id="boton-copiar-tema" title="Copiar">Copiar</button></span></label>
+          </div>
+          <label class="campo"><span>Token de acceso <span class="sutil">(solo si tu servidor lo pide)</span></span><input type="password" name="token" autocomplete="off" spellcheck="false" placeholder="tk_…"></label>
+          <ol class="pasos">
+            <li>En la app <b>ntfy</b> del celular toca <b>+</b> y suscríbete al <b>tema</b> de arriba.</li>
+            <li>Toca <b>Enviar aviso de prueba</b>.</li>
+          </ol>
+          <p class="ayuda">El tema funciona como una contraseña: quien lo conozca podría leer tus avisos.</p>
+          <div class="botones-fila">
+            <button type="button" class="boton" id="boton-generar-tema">Generar un tema nuevo</button>
+            <button type="button" class="boton" id="boton-probar-aviso">Enviar aviso de prueba</button>
+          </div>
+          <p class="info-sync" id="info-ntfy"></p>
+        </form>
+      </div>
+      <div class="ajustes-seccion">
+        <h3>Estilo</h3>
+        <div class="estilos-opciones" id="opciones-estilo"></div>
+      </div>
+      <div class="ajustes-seccion">
+        <h3>Modo <span class="sutil">(en este dispositivo)</span></h3>
+        <div class="segmentado" id="opciones-tema">
+          <button type="button" data-tema="auto">Automático</button>
+          <button type="button" data-tema="claro">Claro</button>
+          <button type="button" data-tema="oscuro">Oscuro</button>
+          <button type="button" data-tema="negro">Negro</button>
+        </div>
+      </div>
+      <div class="ajustes-seccion">
+        <h3>Revisor automático</h3>
+        <div id="ajustes-revisor"></div>
+      </div>
+      <div class="ajustes-seccion">
+        <h3>Sincronización</h3>
+        <p class="info-sync" id="info-sync"></p>
+        <div class="botones-fila" id="botones-sync"></div>
+      </div>
+      <p class="ayuda" style="color:var(--texto-3);font-size:12px;margin:0">Predio · versión <span id="version"></span></p>
+    </div>
+    <div class="dialogo-pie"><button type="button" class="boton primario" data-cerrar>Listo</button></div>
+  </dialog>
+
+  <!-- Conectar con GitHub -->
+  <dialog id="dialogo-conectar">
+    <form method="dialog" id="form-conectar">
+      <div class="dialogo-cuerpo">
+        <h2>Conectar con GitHub</h2>
+        <div class="fila-campos">
+          <label class="campo"><span>Tu usuario de GitHub</span><input type="text" name="usuario" required autocomplete="username" autocapitalize="off" spellcheck="false"></label>
+          <label class="campo"><span>Repo de datos (privado)</span><input type="text" name="repo" required value="predio-datos" autocapitalize="off" spellcheck="false"></label>
+        </div>
+        <label class="campo"><span>Token (fine-grained)</span><input type="password" name="token" required autocomplete="off" spellcheck="false">
+          <div class="ayuda">Con acceso a <b>predio-datos</b> y <b>predio-app</b>, y los permisos <b>Contents: Read and write</b> y <b>Actions: Read and write</b> (este último es para «Buscar ahora»).</div></label>
+        <p class="ayuda" style="font-size:12.5px;color:var(--texto-3)">Después te pido la contraseña de cifrado.</p>
+        <p class="error-form" id="error-conectar"></p>
+      </div>
+      <div class="dialogo-pie">
+        <button type="button" class="boton" data-cerrar>Cancelar</button>
+        <button type="submit" class="boton primario" value="ok" id="boton-conectar-ok">Conectar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Contraseña de cifrado -->
+  <dialog id="dialogo-desbloquear">
+    <form method="dialog" id="form-desbloquear">
+      <div class="dialogo-cuerpo">
+        <h2 id="titulo-contrasena">Escribe tu contraseña de cifrado</h2>
+        <p class="info-sync" id="texto-contrasena"></p>
+        <label class="campo"><span>Contraseña</span><input type="password" name="contrasena" required autocomplete="current-password"></label>
+        <label class="campo oculto" id="repetir-contrasena"><span>Repítela</span><input type="password" name="repetir" autocomplete="new-password"></label>
+        <p class="ayuda" style="font-size:12.5px;color:var(--texto-3)">Queda guardada de forma protegida en este dispositivo: no se vuelve a pedir.</p>
+        <p class="error-form" id="error-desbloquear"></p>
+      </div>
+      <div class="dialogo-pie">
+        <button type="button" class="boton" data-cerrar>Ahora no</button>
+        <button type="submit" class="boton primario" value="ok">Continuar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/app.js?v=0.1.0"></script>
+</body>
+</html>
