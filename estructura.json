@@ -1,0 +1,1527 @@
+{
+  "robots_reglas_comodin": [
+    "Disallow: /fbapps/",
+    "Disallow: /superadmin/",
+    "Disallow: /wsdl/",
+    "Disallow: /sitio/admin/",
+    "Disallow: /voy/a/tener/suerte",
+    "Disallow: /apps/",
+    "Disallow: /mobile/",
+    "Disallow: /sitio/?mid=propiedades*",
+    "Disallow: /sitio/index.php?mid=propiedades*",
+    "Allow: /venta/*1-localidad-historica-y-del-caribe-norte",
+    "Allow: /venta/*2-localidad-de-la-virgen-y-turistica",
+    "Allow: /venta/*aceros-y-pital",
+    "Allow: /venta/*alicante-i-y-ii",
+    "Allow: /venta/*alta-pradera-i-y-ii",
+    "Allow: /venta/*alto-y-bajo-corinto",
+    "Allow: /venta/*area-urbana-y-suburbana",
+    "Allow: /venta/*asentamiento-buenos-aires-alto-y-plano",
+    "Allow: /venta/*barbilla-y-mane",
+    "Allow: /venta/*buena-vista-y-anacos",
+    "Allow: /venta/*caballero-y-gongora",
+    "Allow: /venta/*cn-solares-de-la-morada-et-vii-y-viii",
+    "Allow: /venta/*comuna-03-loc-historica-y-del-caribe-norte",
+    "Allow: /venta/*comuna-04-loc-de-la-virgen-y-turistica",
+    "Allow: /venta/*conjunto-residencial-dona-maria-del-sur-l-y-ll",
+    "Allow: /venta/*cr-la-palma-et-ii-y-iii",
+    "Allow: /venta/*cr-recreacional-y-habitacional-las-palmas",
+    "Allow: /venta/*cr-teresita-i-y-ii",
+    "Allow: /venta/*duraznos-y-colorados",
+    "Allow: /venta/*el-raizal-y-cajon",
+    "Allow: /venta/*el-recado-de-y-petaluna",
+    "Allow: /venta/*ensenada-juan-23-i-y-ii",
+    "Allow: /venta/*esperanza-i-ii-y-iii",
+    "Allow: /venta/*estoraques-i-y-ii",
+    "Allow: /venta/*eugenia-y-el-pando",
+    "Allow: /venta/*fac-de-veterinaria-y-zootecnia-de-la-u",
+    "Allow: /venta/*fe-y-alegria",
+    "Allow: /venta/*gacio-y-galapal",
+    "Allow: /venta/*guaduales-iii-y-iv-etapa",
+    "Allow: /venta/*guamalito-y-bajo-plumero",
+    "Allow: /venta/*historica-y-del-caribe-norte",
+    "Allow: /venta/*honda-y-volcan",
+    "Allow: /venta/*jardin-de-velez-y-velez",
+    "Allow: /venta/*jardin-santander-i-ii-y-iii",
+    "Allow: /venta/*la-orquidea-i-y-ii",
+    "Allow: /venta/*las-vegas-alta-y-baja-",
+    "Allow: /venta/*lizcano-i-y-ii",
+    "Allow: /venta/*magavita-centro-y-sector-golconda",
+    "Allow: /venta/*milagro-1-y-2",
+    "Allow: /venta/*neval-y-cruces",
+    "Allow: /venta/*parque-central-tintal-i-y-ii",
+    "Allow: /venta/*parque-industrial-y-comercial",
+    "Allow: /venta/*parque-real-sector-i-y-ii",
+    "Allow: /venta/*pascual-aldana-y-andagoya",
+    "Allow: /venta/*peladero-y-versalles",
+    "Allow: /venta/*picalena-y-mirolindo",
+    "Allow: /venta/*pilar-y-ceibita",
+    "Allow: /venta/*pistoraque-y-santa-rosa",
+    "Allow: /venta/*potrero-grande-y-resgua",
+    "Allow: /venta/*providencia-y-santa-catalina",
+    "Allow: /venta/*pueblo-y-cajon",
+    "Allow: /venta/*ramos-y-astilleros",
+    "Allow: /venta/*rodadero-y-gaira",
+    "Allow: /venta/*salto-y-la-lavanderia",
+    "Allow: /venta/*san-andres-y-providencia",
+    "Allow: /venta/*san-jacinto-y-chapa",
+    "Allow: /venta/*san-luis-y-chisque",
+    "Allow: /venta/*san-martin-de-porres-i-y-ii",
+    "Allow: /venta/*san-pedro-y-libertad",
+    "Allow: /venta/*surba-y-bonza",
+    "Allow: /venta/*tapias-y-san-antonio",
+    "Allow: /venta/*tierrabuena-reservado-1-y-2",
+    "Allow: /venta/*tres-y-medio",
+    "Allow: /venta/*tune-y-guamal",
+    "Allow: /venta/*ub-bosques-del-oriente-et-i-y-ii",
+    "Allow: /venta/*ub-la-espanola-i-y-ii-etapa",
+    "Allow: /venta/*univ-pedag-y-tecno-de-colombia",
+    "Allow: /venta/*urbanizacion-la-base-planta-y-talleres",
+    "Allow: /venta/*vatico-y-eseas",
+    "Allow: /venta/*villa-de-la-vida-y-el-trabajo",
+    "Allow: /venta/*villa-jimena-i-y-ii"
+  ],
+  "robots_sitemaps": [
+    "User-agent: A1 sitemap generator",
+    "User-agent: Ajsitemap",
+    "Sitemap: https://www.fincaraiz.com.co/sitemap.xml",
+    "Sitemap: https://www.fincaraiz.com.co/sitemap_co_1.xml",
+    "Sitemap: https://www.fincaraiz.com.co/sitemaps/properties-1-sitemap.xml",
+    "Sitemap: https://www.fincaraiz.com.co/sitemaps/properties-2-sitemap.xml",
+    "Sitemap: https://www.fincaraiz.com.co/sitemaps/properties-3-bedrooms-sitemap.xml",
+    "Sitemap: https://www.fincaraiz.com.co/sitemaps/properties-3-bathrooms-sitemap.xml",
+    "Sitemap: https://www.fincaraiz.com.co/sitemaps/properties-3-garage-sitemap.xml",
+    "Sitemap: https://www.fincaraiz.com.co/sitemaps/inmobilirias-constructoras-1-sitemap.xml",
+    "Sitemap: https://www.fincaraiz.com.co/sitemaps/inmobilirias-constructoras-2-sitemap.xml",
+    "Sitemap: https://www.fincaraiz.com.co/sitemaps/projects-1-sitemap.xml",
+    "Sitemap: https://www.fincaraiz.com.co/sitemaps/projects-2-sitemap.xml",
+    "Sitemap: https://www.fincaraiz.com.co/sitemaps/projects-3-bedrooms-sitemap.xml",
+    "Sitemap: https://www.fincaraiz.com.co/sitemaps/projects-3-bathrooms-sitemap.xml",
+    "Sitemap: https://www.fincaraiz.com.co/sitemaps/projects-3-garage-sitemap.xml",
+    "Sitemap: https://www.fincaraiz.com.co/sitemaps/projects-vis-1-sitemap.xml",
+    "Sitemap: https://www.fincaraiz.com.co/sitemaps/projects-vis-2-sitemap.xml",
+    "Sitemap: https://www.fincaraiz.com.co/sitemaps/projects-vis-3-bedrooms-sitemap.xml",
+    "Sitemap: https://www.fincaraiz.com.co/sitemaps/projects-vis-3-bathrooms-sitemap.xml",
+    "Sitemap: https://www.fincaraiz.com.co/rss-listings"
+  ],
+  "p1": {
+    "ruta": "/venta/apartamentos/teusaquillo/bogota",
+    "estado": 200,
+    "url_final": "https://www.fincaraiz.com.co/venta/apartamentos/teusaquillo/bogota",
+    "pageProps_claves": [
+      "params",
+      "FiltersContextInitialState",
+      "ConfigContextInitialState",
+      "fetchResult",
+      "apolloState",
+      "statusCode"
+    ],
+    "fetchResult_claves": [
+      "property",
+      "searchFast"
+    ],
+    "searchFast_sin_data": {
+      "paginatorInfo": {
+        "currentPage": 1,
+        "firstItem": 1,
+        "hasMorePages": true,
+        "lastItem": 21,
+        "lastPage": 48,
+        "perPage": 21,
+        "total": 1003
+      }
+    },
+    "query": {
+      "hashed": "eyJmaWx0ZXJzIjp7Im9wZXJhdGlvbl90eXBlX2lkIjp7InZhbHVlIjoxLCJ0ZXh0IjoiVmVudGEifSwicHJvcGVydHlfdHlwZV9pZCI6W3sidmFsdWUiOjIsInRleHQiOiJBcGFydGFtZW50b3MifV0sImxvY2F0aW9ucyI6eyJ2YWx1ZSI6W3siY2l0eSI6W3sibmFtZSI6IkJvZ290w6EiLCJpZCI6IjY1ZDQ0MWYzLWEyMzktNDExMS1iYzViLTAxYzVhMjY4ODY5ZiIsInNsdWciOiJjaXR5LWNvbG9tYmlhLTExLTAwMSJ9XSwibmFtZSI6IlRldXNhcXVpbGxvIiwiaWQiOiI3N2I5ZWJkNC0wN2Y2LTQ2YTUtOWI1MC1kNTc2MDVjNmU1ZWUiLCJ0eXBlIjoiTE9DQUxJVFkiLCJzbHVnIjpbImxvY2FsaXR5LWNvbG9tYmlhLWJvZ290YS1kYy0wMDEtMTEtMTMiXSwiZXN0YXRlIjp7Im5hbWUiOiJCb2dvdMOhLCBkLmMuIiwiaWQiOiIyZDlmMGFkOS04YjcyLTQzNjQtYTdkYy1lMTYxZDdkZGRiNGQiLCJzbHVnIjoic3RhdGUtY29sb21iaWEtMTEtYm9nb3RhLWRjIn19XSwidGV4dCI6IiJ9LCJjb3VudHJ5X2lkIjozLCJjdXJyZW5jeUlEIjp7InRleHQiOiIkIiwidmFsdWUiOjR9LCJtMkN1cnJlbmN5Ijp7InRleHQiOiIkIiwidmFsdWUiOjR9LCJvcmRlciI6eyJ0ZXh0IjoiUG9wdWxhcmlkYWQiLCJ2YWx1ZSI6Mn19LCJzZWFyY2hfa2V5IjoiNWJkMDZhMWVjZTA0ZDcxNzQ4NDExYWZlOTM2OTg0YzMiLCJjb25maWdzIjp7ImNvdW50cnlfaWQiOiIzIiwiY291bnRyeV9uYW1lIjoiQ29sb21iaWEiLCJjb3VudHJ5X2NhcGl0YWwiOiJCb2dvdMOhIiwiY291bnRyeV9jYXBpdGFsX2lkIjo4NywiY291bnRyeV9jb2RlIjoiQ08iLCJzaXRlX25hbWUiOiJGaW5jYXJhw616IiwibG9nbyI6Imh0dHBzOi8vY2RuNC5maW5jYXJhaXouY29tLmNvL3dlYi82YWQyNjBmYjJlMTFmX2xvZ28tZmluY2FyYWl6LnBuZyIsImluZm9ybWF0aW9uX2VtYWlsIjoiaW5mb0BmaW5jYXJhaXouY29tLmNvIiwic2FsZXNfZW1haWwiOiJpbmZvQGZpbmNhcmFpei5jb20uY28iLCJtYWluX2RvbWFpbiI6Ind3dy5maW5jYXJhaXouY29tLmNvIiwicGhvbmUiOiIoNTk4KSAyNjA1IDU1NTUiLCJjdXJyZW5jeSI6eyJpZCI6IjQiLCJuYW1lIjoiJCJ9LCJ0aW1lem9uZSI6IkFtZXJpY2EvQm9nb3RhIiwiSVZBIjowLjIxLCJhbmFseXRpY3NfaWQiOiJVQS0zNTY2NjM5LTciLCJnb29nbGVfdGFnX21hbmFnZXJfaWQiOiJHVE0tTkhCSE1YSyIsInJ0Yl9pZCI6InByX3BzMHpyWEZ2c0JCS1lCVmVoWFB2Iiwib25lc2lnbmFsX2NvbmZpZ3VyYXRpb24iOnsiYXBwX2lkIjoiIn0sImZhY2Vib29rX2NvbmZpZ3VyYXRpb24iOnsicGl4ZWxfaWQiOiI4NTU5MjE0NjQ0NDM0MjcifSwicGludGVyZXN0X2lkIjoiICIsImluc3RhZ3JhbV9jbGllbnRfaWQiOiIiLCJzb2NpYWxNZWRpYUxpbmtzIjpbeyJzbHVnIjoiRmluY2FSYWl6IiwibmFtZSI6IkxpbmtlZEluIiwidXJsIjoiaHR0cHM6Ly93d3cubGlua2VkaW4uY29tL2NvbXBhbnkvZmluY2FyYWl6LWNvbS1jby8iLCJpY29uIjoiaWNvbi1saW5rZWRpbiJ9LHsic2x1ZyI6IkZpbmNhUmFpeiIsIm5hbWUiOiJZb3VUdWJlIiwidXJsIjoiaHR0cHM6Ly93d3cueW91dHViZS5jb20vYy9maW5jYXJhaXoiLCJpY29uIjoiaWNvbi15b3V0dWJlIn0seyJzbHVnIjoiRmluY2FSYWl6IiwibmFtZSI6Ikluc3RhZ3JhbSIsInVybCI6Imh0dHBzOi8vd3d3Lmluc3RhZ3JhbS5jb20vZmluY2FyYWl6LmNvbS5jby8iLCJpY29uIjoiaWNvbi1pbnN0YWdyYW0ifSx7InNsdWciOiJGaW5jYVJhaXoiLCJuYW1lIjoiRmFjZWJvb2siLCJ1cmwiOiJodHRwczovL3d3dy5mYWNlYm9vay5jb20vZmluY2FyYWl6LmNvbS5jbyIsImljb24iOiJpY29uLWZhY2Vib29rLTEifV0sImhlYWRlcl9saW5rcyI6W3siaWQiOiI0NyIsInRpdGxlIjoiUHJveWVjdG9zIGRlIHZpdmllbmRhIiwibGluayI6Ii9wcm95ZWN0b3Mtdml2aWVuZGEifSx7ImlkIjoiNDgiLCJ0aXRsZSI6IlZlbnRhIiwibGluayI6Ii92ZW50YSJ9LHsiaWQiOiI0OSIsInRpdGxlIjoiQXJyaWVuZG8iLCJsaW5rIjoiL2FycmllbmRvIn0seyJpZCI6IjU3IiwidGl0bGUiOiJOb3RpY2lhcyIsImxpbmsiOiJodHRwczovL3d3dy5maW5jYXJhaXouY29tLmNvL2Jsb2cvIn1dLCJvdl9wYXRoIjoiaHR0cHM6Ly9vdi5maW5jYXJhaXouY29tLmNvLyJ9fQ=="
+    },
+    "page": "/searchPage",
+    "ejemplos": [
+      {
+        "id": 193779489,
+        "idFincaLegacy": null,
+        "title": "Apartamento en Venta en Chapinero, Bogotá",
+        "typeID": 2,
+        "address": "OIKOS Infinitum - Apartaestudios, Calle 59, Chapinero, Cundinamarca, Colombia",
+        "showAddress": true,
+        "country_id": 3,
+        "code": "193779489",
+        "code2": null,
+        "finances": false,
+        "grouped_ids": null,
+        "isMapFeatured": false,
+        "price": {
+          "amount": 335000000,
+          "admin_included": 335450000,
+          "hidePrice": false,
+          "currency": {
+            "id": 4,
+            "name": "$",
+            "rate": 3541.04
+          }
+        },
+        "price_amount_usd": 94605,
+        "price_admin_usd": 94732,
+        "locations": {
+          "location_point": "POINT (-74.065017 4.6458514)",
+          "location_main": {
+            "id": "8b5e0d3c-fafa-457d-aba7-2a4f210ebb57",
+            "name": "Chapinero",
+            "slug": [
+              "neighbourhood-bogota-11-chapinero"
+            ],
+            "location_type": "neighbourhood"
+          },
+          "country": [
+            {
+              "id": "858656c1-bbb1-4b0d-b569-f61bbdebc8f0",
+              "name": "Colombia",
+              "slug": [
+                "country-48-colombia"
+              ]
+            }
+          ],
+          "state": [
+            {
+              "id": "2d9f0ad9-8b72-4364-a7dc-e161d7dddb4d",
+              "name": "Bogotá, d.c.",
+              "slug": [
+                "state-colombia-11-bogota-dc"
+              ],
+              "indicative": null
+            }
+          ],
+          "city": [
+            {
+              "id": "65d441f3-a239-4111-bc5b-01c5a268869f",
+              "name": "Bogotá",
+              "slug": [
+                "city-colombia-11-001"
+              ]
+            }
+          ],
+          "locality": [
+            {
+              "id": "77b9ebd4-07f6-46a5-9b50-d57605c6e5ee",
+              "name": "Teusaquillo",
+              "slug": [
+                "locality-colombia-bogota-dc-001-11-13"
+              ]
+            }
+          ],
+          "commune": [],
+          "zone": [],
+          "region": [],
+          "neighbourhood": [
+            {
+              "id": "8b5e0d3c-fafa-457d-aba7-2a4f210ebb57",
+              "name": "Chapinero",
+              "slug": [
+                "neighbourhood-bogota-11-chapinero"
+              ]
+            },
+            {
+              "id": "3a9597b3-bfa7-47f6-8556-8d15a6372d21",
+              "name": "Chapinero central",
+              "slug": [
+                "neighbourhood-colombia-11-001-000227"
+              ]
+            },
+            {
+              "id": "6996ff0e-24bf-4ff1-ad61-cef0e84273b3",
+              "name": "Chapinero sur occidental",
+              "slug": [
+                "neighbourhood-colombia-11-001-000225"
+              ]
+            }
+          ],
+          "landmark": []
+        },
+        "technicalSheet": [
+          {
+            "field": "property_type_name",
+            "value": "Apartamento",
+            "text": "Tipo de Inmueble"
+          },
+          {
+            "field": "construction_state_name",
+            "value": "Usado",
+            "text": "Estado"
+          },
+          {
+            "field": "bathrooms",
+            "value": "2",
+            "text": "Baños"
+          }
+        ],
+        "image_count": 17,
+        "file_count": 0,
+        "link": "/apartamento-en-venta-en-chapinero-bogota/193779489",
+        "property_type": {
+          "id": 2,
+          "name": "Apartamento"
+        },
+        "operation_type": {
+          "id": 1,
+          "name": "Venta"
+        },
+        "barter": false,
+        "facilities": [
+          {
+            "id": 243,
+            "name": "Ascensor",
+            "group": "Exterior"
+          },
+          {
+            "id": 252,
+            "name": "Barra estilo americano",
+            "group": "Interior"
+          },
+          {
+            "id": 266,
+            "name": "Calentador",
+            "group": "Interior"
+          }
+        ],
+        "m2": 41,
+        "m2Built": 41,
+        "m2apto": null,
+        "m2Terrain": null,
+        "m2Terrace": null,
+        "hectares": null,
+        "created_at": "2026-05-21",
+        "updated_at": "2026-11-23",
+        "latitude": 4.6458514,
+        "longitude": -74.065017,
+        "source": 1,
+        "color": 3,
+        "project_group_md5": "property_193779489",
+        "project": [],
+        "pausd": false,
+        "pointType": false,
+        "zoom": 15,
+        "highlight": 18,
+        "hide_pct": 0,
+        "active": true,
+        "deleted": false,
+        "relevance": 95,
+        "antiquity": 2,
+        "construction_year": null,
+        "notes": "",
+        "sold": false,
+        "soldDate": null,
+        "discount": null,
+        "draft": false,
+        "sign": null,
+        "guarantee": null,
+        "facilitiesNotApply": false,
+        "commonExpenses": {
+          "amount": 450000,
+          "hidePrice": false,
+          "currency": {
+            "id": 4,
+            "name": "$"
+          }
+        },
+        "price_variation": {},
+        "ceCurrencyID": 4,
+        "highlightDate": "2026-11-23",
+        "garage": 1,
+        "office": false,
+        "dispositionID": 1,
+        "bathrooms": 2,
+        "rooms": 0,
+        "seaview": false,
+        "livingPlace": false,
+        "condominium": false,
+        "frontLength": null,
+        "floorsCount": 0,
+        "apartmentsPerFloor": 0,
+        "floor": 8,
+        "neighborhood_id": 0,
+        "estate_id": 0,
+        "farmhouse": false,
+        "allowedHeight": "",
+        "isFavorite": false,
+        "isExternal": false,
+        "guests": 0,
+        "seasons": [],
+        "price_season": {},
+        "occupancies": [],
+        "temporal_price": null,
+        "temporal_currency": {},
+        "seaDistanceName": null,
+        "legacy_propID": 193779489,
+        "isProject": false,
+        "isProjectUnit": false,
+        "operation_type_id": 1,
+        "property_type_id": 2,
+        "currency": "$",
+        "currency_id": 4,
+        "hidePrice": false,
+        "stratum": 3,
+        "commonExpenses_currency": "$",
+        "constStatesID": 0,
+        "bedrooms": 1,
+        "event": {
+          "show": false,
+          "fecha_inicio_evento": null,
+          "link": null,
+          "tag": null
+        },
+        "turbo_product": {
+          "start_date": "2026-12-12",
+          "end_date": "2026-12-13",
+          "duration": 1,
+          "start_hour": "15:00:44",
+          "end_datetime": "2026-12-13T15:00:44+00:00"
+        },
+        "tag": {
+          "ad_id": null,
+          "tag_type": 1,
+          "tag_label": "Oportunidad",
+          "property_id": 193779489,
+          "project_id": null
+        },
+        "commercial_units": {},
+        "modify_score": 0,
+        "categories_count": 23,
+        "has_video": false,
+        "paid_quota": true,
+        "include_administration": false,
+        "md5": 193779489,
+        "hasGarage": true,
+        "penthouse": false,
+        "idForm": null,
+        "finalization_date": null,
+        "fair": {},
+        "duplicated": []
+      },
+      {
+        "id": 194232492,
+        "idFincaLegacy": null,
+        "title": "Apartamento en Venta en Chapinero, Bogotá",
+        "typeID": 2,
+        "address": "Calle 49 #15-44, Bogotá, Colombia",
+        "showAddress": true,
+        "country_id": 3,
+        "code": "194232492",
+        "code2": "Palermo",
+        "finances": false,
+        "grouped_ids": null,
+        "isMapFeatured": false,
+        "price": {
+          "amount": 425000000,
+          "admin_included": 425192000,
+          "hidePrice": false,
+          "currency": {
+            "id": 4,
+            "name": "$",
+            "rate": 3540.5
+          }
+        },
+        "price_amount_usd": 120040,
+        "price_admin_usd": 120094,
+        "locations": {
+          "location_point": "POINT (-74.0684849 4.6368352)",
+          "location_main": {
+            "id": "8b5e0d3c-fafa-457d-aba7-2a4f210ebb57",
+            "name": "Chapinero",
+            "slug": [
+              "neighbourhood-bogota-11-chapinero"
+            ],
+            "location_type": "neighbourhood"
+          },
+          "country": [
+            {
+              "id": "858656c1-bbb1-4b0d-b569-f61bbdebc8f0",
+              "name": "Colombia",
+              "slug": [
+                "country-48-colombia"
+              ]
+            }
+          ],
+          "state": [
+            {
+              "id": "2d9f0ad9-8b72-4364-a7dc-e161d7dddb4d",
+              "name": "Bogotá, d.c.",
+              "slug": [
+                "state-colombia-11-bogota-dc"
+              ],
+              "indicative": null
+            }
+          ],
+          "city": [
+            {
+              "id": "65d441f3-a239-4111-bc5b-01c5a268869f",
+              "name": "Bogotá",
+              "slug": [
+                "city-colombia-11-001"
+              ]
+            }
+          ],
+          "locality": [
+            {
+              "id": "77b9ebd4-07f6-46a5-9b50-d57605c6e5ee",
+              "name": "Teusaquillo",
+              "slug": [
+                "locality-colombia-bogota-dc-001-11-13"
+              ]
+            }
+          ],
+          "commune": [],
+          "zone": [],
+          "region": [],
+          "neighbourhood": [
+            {
+              "id": "f54a4601-ced0-47a1-ae96-a9cdf8613ebf",
+              "name": "Quesada",
+              "slug": [
+                "neighbourhood-colombia-11-001-000246"
+              ]
+            },
+            {
+              "id": "8b5e0d3c-fafa-457d-aba7-2a4f210ebb57",
+              "name": "Chapinero",
+              "slug": [
+                "neighbourhood-bogota-11-chapinero"
+              ]
+            }
+          ],
+          "landmark": []
+        },
+        "technicalSheet": [
+          {
+            "field": "property_type_name",
+            "value": "Apartamento",
+            "text": "Tipo de Inmueble"
+          },
+          {
+            "field": "construction_state_name",
+            "value": "Usado",
+            "text": "Estado"
+          },
+          {
+            "field": "bathrooms",
+            "value": "2",
+            "text": "Baños"
+          }
+        ],
+        "image_count": 10,
+        "file_count": 0,
+        "link": "/apartamento-en-venta-en-chapinero-bogota/194232492",
+        "property_type": {
+          "id": 2,
+          "name": "Apartamento"
+        },
+        "operation_type": {
+          "id": 1,
+          "name": "Venta"
+        },
+        "barter": false,
+        "facilities": [
+          {
+            "id": 284,
+            "name": "Cocina Integral",
+            "group": "Interior"
+          },
+          {
+            "id": 287,
+            "name": "Colegios / Universidades",
+            "group": "Sector"
+          },
+          {
+            "id": 333,
+            "name": "Estudio",
+            "group": "Interior"
+          }
+        ],
+        "m2": 68,
+        "m2Built": 68,
+        "m2apto": null,
+        "m2Terrain": null,
+        "m2Terrace": null,
+        "hectares": null,
+        "created_at": "2026-09-09",
+        "updated_at": "2026-12-12",
+        "latitude": 4.6368352,
+        "longitude": -74.0684849,
+        "source": 1,
+        "color": 3,
+        "project_group_md5": "property_194232492",
+        "project": [],
+        "pausd": false,
+        "pointType": false,
+        "zoom": 15,
+        "highlight": 18,
+        "hide_pct": 0,
+        "active": true,
+        "deleted": false,
+        "relevance": 95,
+        "antiquity": 5,
+        "construction_year": null,
+        "notes": "",
+        "sold": false,
+        "soldDate": null,
+        "discount": null,
+        "draft": false,
+        "sign": null,
+        "guarantee": null,
+        "facilitiesNotApply": false,
+        "commonExpenses": {
+          "amount": 192000,
+          "hidePrice": false,
+          "currency": {
+            "id": 4,
+            "name": "$"
+          }
+        },
+        "price_variation": {},
+        "ceCurrencyID": 4,
+        "highlightDate": "2026-12-11",
+        "garage": 1,
+        "office": false,
+        "dispositionID": 1,
+        "bathrooms": 2,
+        "rooms": 0,
+        "seaview": false,
+        "livingPlace": false,
+        "condominium": false,
+        "frontLength": null,
+        "floorsCount": 0,
+        "apartmentsPerFloor": 0,
+        "floor": 3,
+        "neighborhood_id": 0,
+        "estate_id": 0,
+        "farmhouse": false,
+        "allowedHeight": "",
+        "isFavorite": false,
+        "isExternal": false,
+        "guests": 0,
+        "seasons": [],
+        "price_season": {},
+        "occupancies": [],
+        "temporal_price": null,
+        "temporal_currency": {},
+        "seaDistanceName": null,
+        "legacy_propID": 194232492,
+        "isProject": false,
+        "isProjectUnit": false,
+        "operation_type_id": 1,
+        "property_type_id": 2,
+        "currency": "$",
+        "currency_id": 4,
+        "hidePrice": false,
+        "stratum": 3,
+        "commonExpenses_currency": "$",
+        "constStatesID": 0,
+        "bedrooms": 3,
+        "event": {
+          "show": false,
+          "fecha_inicio_evento": null,
+          "link": null,
+          "tag": null
+        },
+        "turbo_product": {
+          "start_date": "2026-12-12",
+          "end_date": "2026-12-13",
+          "duration": 1,
+          "start_hour": "02:39:32",
+          "end_datetime": "2026-12-13T02:39:32+00:00"
+        },
+        "tag": {},
+        "commercial_units": {},
+        "modify_score": 0,
+        "categories_count": 10,
+        "has_video": false,
+        "paid_quota": true,
+        "include_administration": false,
+        "md5": 194232492,
+        "hasGarage": true,
+        "penthouse": false,
+        "idForm": null,
+        "finalization_date": null,
+        "fair": {},
+        "duplicated": []
+      }
+    ],
+    "enlaces_paginacion": [
+      "https://cdn4.fincaraiz.com.co/frontend-fincaraiz/4236/_next/static/css/pages/searchPage.5e75e3b7.chunk.css",
+      "https://cdn4.fincaraiz.com.co/frontend-fincaraiz/4236/_next/pages/searchPage.css",
+      "https://cdn4.fincaraiz.com.co/frontend-fincaraiz/4236/_next/static/chunks/pages/_app-69e664d18ede4e53a9b7.js",
+      "https://cdn4.fincaraiz.com.co/frontend-fincaraiz/4236/_next/static/chunks/pages/searchPage-93650801fe08f3a09bdd.js",
+      "/venta/apartamentos/teusaquillo/bogota/pagina2",
+      "/venta/apartamentos/teusaquillo/bogota/pagina3",
+      "/venta/apartamentos/teusaquillo/bogota/pagina4",
+      "/venta/apartamentos/teusaquillo/bogota/pagina5",
+      "/venta/apartamentos/teusaquillo/bogota/pagina6",
+      "/venta/apartamentos/teusaquillo/bogota/pagina7"
+    ]
+  },
+  "p2": {
+    "ruta": "/venta/apartamentos/teusaquillo/bogota/pagina2",
+    "estado": 200,
+    "url_final": "https://www.fincaraiz.com.co/venta/apartamentos/teusaquillo/bogota/pagina2",
+    "pageProps_claves": [
+      "params",
+      "FiltersContextInitialState",
+      "ConfigContextInitialState",
+      "fetchResult",
+      "apolloState",
+      "statusCode"
+    ],
+    "fetchResult_claves": [
+      "property",
+      "searchFast"
+    ],
+    "searchFast_sin_data": {
+      "paginatorInfo": {
+        "currentPage": 2,
+        "firstItem": 22,
+        "hasMorePages": true,
+        "lastItem": 42,
+        "lastPage": 48,
+        "perPage": 21,
+        "total": 1004
+      }
+    },
+    "query": {
+      "hashed": "eyJmaWx0ZXJzIjp7Im9wZXJhdGlvbl90eXBlX2lkIjp7InZhbHVlIjoxLCJ0ZXh0IjoiVmVudGEifSwicHJvcGVydHlfdHlwZV9pZCI6W3sidmFsdWUiOjIsInRleHQiOiJBcGFydGFtZW50b3MifV0sInBhZ2UiOnsidmFsdWUiOjIsInRleHQiOiJww6FnaW5hIDIifSwibG9jYXRpb25zIjp7InZhbHVlIjpbeyJjaXR5IjpbeyJuYW1lIjoiQm9nb3TDoSIsImlkIjoiNjVkNDQxZjMtYTIzOS00MTExLWJjNWItMDFjNWEyNjg4NjlmIiwic2x1ZyI6ImNpdHktY29sb21iaWEtMTEtMDAxIn1dLCJuYW1lIjoiVGV1c2FxdWlsbG8iLCJpZCI6Ijc3YjllYmQ0LTA3ZjYtNDZhNS05YjUwLWQ1NzYwNWM2ZTVlZSIsInR5cGUiOiJMT0NBTElUWSIsInNsdWciOlsibG9jYWxpdHktY29sb21iaWEtYm9nb3RhLWRjLTAwMS0xMS0xMyJdLCJlc3RhdGUiOnsibmFtZSI6IkJvZ290w6EsIGQuYy4iLCJpZCI6IjJkOWYwYWQ5LThiNzItNDM2NC1hN2RjLWUxNjFkN2RkZGI0ZCIsInNsdWciOiJzdGF0ZS1jb2xvbWJpYS0xMS1ib2dvdGEtZGMifX1dLCJ0ZXh0IjoiIn0sImNvdW50cnlfaWQiOjMsImN1cnJlbmN5SUQiOnsidGV4dCI6IiQiLCJ2YWx1ZSI6NH0sIm0yQ3VycmVuY3kiOnsidGV4dCI6IiQiLCJ2YWx1ZSI6NH0sIm9yZGVyIjp7InRleHQiOiJQb3B1bGFyaWRhZCIsInZhbHVlIjoyfX0sInNlYXJjaF9rZXkiOiI1YmQwNmExZWNlMDRkNzE3NDg0MTFhZmU5MzY5ODRjMyIsImNvbmZpZ3MiOnsiY291bnRyeV9pZCI6IjMiLCJjb3VudHJ5X25hbWUiOiJDb2xvbWJpYSIsImNvdW50cnlfY2FwaXRhbCI6IkJvZ290w6EiLCJjb3VudHJ5X2NhcGl0YWxfaWQiOjg3LCJjb3VudHJ5X2NvZGUiOiJDTyIsInNpdGVfbmFtZSI6IkZpbmNhcmHDrXoiLCJsb2dvIjoiaHR0cHM6Ly9jZG40LmZpbmNhcmFpei5jb20uY28vd2ViLzZhZDI2MGZiMmUxMWZfbG9nby1maW5jYXJhaXoucG5nIiwiaW5mb3JtYXRpb25fZW1haWwiOiJpbmZvQGZpbmNhcmFpei5jb20uY28iLCJzYWxlc19lbWFpbCI6ImluZm9AZmluY2FyYWl6LmNvbS5jbyIsIm1haW5fZG9tYWluIjoid3d3LmZpbmNhcmFpei5jb20uY28iLCJwaG9uZSI6Iig1OTgpIDI2MDUgNTU1NSIsImN1cnJlbmN5Ijp7ImlkIjoiNCIsIm5hbWUiOiIkIn0sInRpbWV6b25lIjoiQW1lcmljYS9Cb2dvdGEiLCJJVkEiOjAuMjEsImFuYWx5dGljc19pZCI6IlVBLTM1NjY2MzktNyIsImdvb2dsZV90YWdfbWFuYWdlcl9pZCI6IkdUTS1OSEJITVhLIiwicnRiX2lkIjoicHJfcHMwenJYRnZzQkJLWUJWZWhYUHYiLCJvbmVzaWduYWxfY29uZmlndXJhdGlvbiI6eyJhcHBfaWQiOiIifSwiZmFjZWJvb2tfY29uZmlndXJhdGlvbiI6eyJwaXhlbF9pZCI6Ijg1NTkyMTQ2NDQ0MzQyNyJ9LCJwaW50ZXJlc3RfaWQiOiIgIiwiaW5zdGFncmFtX2NsaWVudF9pZCI6IiIsInNvY2lhbE1lZGlhTGlua3MiOlt7InNsdWciOiJGaW5jYVJhaXoiLCJuYW1lIjoiTGlua2VkSW4iLCJ1cmwiOiJodHRwczovL3d3dy5saW5rZWRpbi5jb20vY29tcGFueS9maW5jYXJhaXotY29tLWNvLyIsImljb24iOiJpY29uLWxpbmtlZGluIn0seyJzbHVnIjoiRmluY2FSYWl6IiwibmFtZSI6IllvdVR1YmUiLCJ1cmwiOiJodHRwczovL3d3dy55b3V0dWJlLmNvbS9jL2ZpbmNhcmFpeiIsImljb24iOiJpY29uLXlvdXR1YmUifSx7InNsdWciOiJGaW5jYVJhaXoiLCJuYW1lIjoiSW5zdGFncmFtIiwidXJsIjoiaHR0cHM6Ly93d3cuaW5zdGFncmFtLmNvbS9maW5jYXJhaXouY29tLmNvLyIsImljb24iOiJpY29uLWluc3RhZ3JhbSJ9LHsic2x1ZyI6IkZpbmNhUmFpeiIsIm5hbWUiOiJGYWNlYm9vayIsInVybCI6Imh0dHBzOi8vd3d3LmZhY2Vib29rLmNvbS9maW5jYXJhaXouY29tLmNvIiwiaWNvbiI6Imljb24tZmFjZWJvb2stMSJ9XSwiaGVhZGVyX2xpbmtzIjpbeyJpZCI6IjQ3IiwidGl0bGUiOiJQcm95ZWN0b3MgZGUgdml2aWVuZGEiLCJsaW5rIjoiL3Byb3llY3Rvcy12aXZpZW5kYSJ9LHsiaWQiOiI0OCIsInRpdGxlIjoiVmVudGEiLCJsaW5rIjoiL3ZlbnRhIn0seyJpZCI6IjQ5IiwidGl0bGUiOiJBcnJpZW5kbyIsImxpbmsiOiIvYXJyaWVuZG8ifSx7ImlkIjoiNTciLCJ0aXRsZSI6Ik5vdGljaWFzIiwibGluayI6Imh0dHBzOi8vd3d3LmZpbmNhcmFpei5jb20uY28vYmxvZy8ifV0sIm92X3BhdGgiOiJodHRwczovL292LmZpbmNhcmFpei5jb20uY28vIn19"
+    },
+    "page": "/searchPage",
+    "ejemplos": [
+      {
+        "id": 194551860,
+        "idFincaLegacy": null,
+        "title": "Apartamento en Venta en Ciudad salitre, Bogotá",
+        "typeID": 2,
+        "address": "Cra. 63 #23A 84, Teusaquillo, Bogotá, Cundinamarca, Colombia",
+        "showAddress": true,
+        "country_id": 3,
+        "code": "194551860",
+        "code2": null,
+        "finances": false,
+        "grouped_ids": null,
+        "isMapFeatured": false,
+        "price": {
+          "amount": 780000000,
+          "admin_included": 780450000,
+          "hidePrice": false,
+          "currency": {
+            "id": 4,
+            "name": "$",
+            "rate": 3540.5
+          }
+        },
+        "price_amount_usd": 220308,
+        "price_admin_usd": 220435,
+        "locations": {
+          "location_point": "POINT (-74.1037632 4.6451676)",
+          "location_main": {
+            "id": "26055d9e-4d2f-4d25-ab94-8dd2cf99b507",
+            "name": "Ciudad salitre",
+            "slug": [
+              "neighbourhood-colombia-11-001-000236"
+            ],
+            "location_type": "neighbourhood"
+          },
+          "country": [
+            {
+              "id": "858656c1-bbb1-4b0d-b569-f61bbdebc8f0",
+              "name": "Colombia",
+              "slug": [
+                "country-48-colombia"
+              ]
+            }
+          ],
+          "state": [
+            {
+              "id": "2d9f0ad9-8b72-4364-a7dc-e161d7dddb4d",
+              "name": "Bogotá, d.c.",
+              "slug": [
+                "state-colombia-11-bogota-dc"
+              ],
+              "indicative": null
+            }
+          ],
+          "city": [
+            {
+              "id": "65d441f3-a239-4111-bc5b-01c5a268869f",
+              "name": "Bogotá",
+              "slug": [
+                "city-colombia-11-001"
+              ]
+            }
+          ],
+          "locality": [
+            {
+              "id": "77b9ebd4-07f6-46a5-9b50-d57605c6e5ee",
+              "name": "Teusaquillo",
+              "slug": [
+                "locality-colombia-bogota-dc-001-11-13"
+              ]
+            }
+          ],
+          "commune": [],
+          "zone": [
+            {
+              "id": "30e6fd5a-1df0-4007-90a9-b45c5f583284",
+              "name": "Zona occidental",
+              "slug": [
+                "zone-colombia-bogota-zona-occidental"
+              ]
+            }
+          ],
+          "region": [],
+          "neighbourhood": [
+            {
+              "id": "26055d9e-4d2f-4d25-ab94-8dd2cf99b507",
+              "name": "Ciudad salitre",
+              "slug": [
+                "neighbourhood-colombia-11-001-000236"
+              ]
+            },
+            {
+              "id": "d37e2fdb-45fc-44b7-b1f7-e8629b62a17e",
+              "name": "Cr. el refugio",
+              "slug": [
+                "neighbourhood-colombia-11-001-001781"
+              ]
+            },
+            {
+              "id": "9b19ca13-6dd6-4321-a6a0-192666f1550e",
+              "name": "Centro comercial Gran Estacion",
+              "slug": [
+                "neighbourhood-colombia-11-001-000218"
+              ]
+            }
+          ],
+          "landmark": []
+        },
+        "technicalSheet": [
+          {
+            "field": "property_type_name",
+            "value": "Apartamento",
+            "text": "Tipo de Inmueble"
+          },
+          {
+            "field": "construction_state_name",
+            "value": "Usado",
+            "text": "Estado"
+          },
+          {
+            "field": "bathrooms",
+            "value": "2",
+            "text": "Baños"
+          }
+        ],
+        "image_count": 3,
+        "file_count": 0,
+        "link": "/apartamento-en-venta-en-ciudad-salitre-bogota/194551860",
+        "property_type": {
+          "id": 2,
+          "name": "Apartamento"
+        },
+        "operation_type": {
+          "id": 1,
+          "name": "Venta"
+        },
+        "barter": false,
+        "facilities": [
+          {
+            "id": 243,
+            "name": "Ascensor",
+            "group": "Exterior"
+          },
+          {
+            "id": 251,
+            "name": "Balcón",
+            "group": "Interior"
+          },
+          {
+            "id": 266,
+            "name": "Calentador",
+            "group": "Interior"
+          }
+        ],
+        "m2": 78,
+        "m2Built": 78,
+        "m2apto": 78,
+        "m2Terrain": null,
+        "m2Terrace": null,
+        "hectares": null,
+        "created_at": "2026-11-12",
+        "updated_at": "2026-12-11",
+        "latitude": 4.6451676,
+        "longitude": -74.1037632,
+        "source": 1,
+        "color": 3,
+        "project_group_md5": "property_194551860",
+        "project": [],
+        "pausd": false,
+        "pointType": false,
+        "zoom": 15,
+        "highlight": 18,
+        "hide_pct": 0,
+        "active": true,
+        "deleted": false,
+        "relevance": 94.8942,
+        "antiquity": 3,
+        "construction_year": null,
+        "notes": "",
+        "sold": false,
+        "soldDate": null,
+        "discount": null,
+        "draft": false,
+        "sign": null,
+        "guarantee": null,
+        "facilitiesNotApply": false,
+        "commonExpenses": {
+          "amount": 450000,
+          "hidePrice": false,
+          "currency": {
+            "id": 4,
+            "name": "$"
+          }
+        },
+        "price_variation": {},
+        "ceCurrencyID": 4,
+        "highlightDate": "2026-11-23",
+        "garage": 1,
+        "office": false,
+        "dispositionID": 1,
+        "bathrooms": 2,
+        "rooms": 0,
+        "seaview": false,
+        "livingPlace": false,
+        "condominium": false,
+        "frontLength": null,
+        "floorsCount": 10,
+        "apartmentsPerFloor": 0,
+        "floor": 8,
+        "neighborhood_id": 0,
+        "estate_id": 0,
+        "farmhouse": false,
+        "allowedHeight": "",
+        "isFavorite": false,
+        "isExternal": false,
+        "guests": 0,
+        "seasons": [],
+        "price_season": {},
+        "occupancies": [],
+        "temporal_price": null,
+        "temporal_currency": {},
+        "seaDistanceName": null,
+        "legacy_propID": 194551860,
+        "isProject": false,
+        "isProjectUnit": false,
+        "operation_type_id": 1,
+        "property_type_id": 2,
+        "currency": "$",
+        "currency_id": 4,
+        "hidePrice": false,
+        "stratum": 4,
+        "commonExpenses_currency": "$",
+        "constStatesID": 0,
+        "bedrooms": 3,
+        "event": {
+          "show": false,
+          "fecha_inicio_evento": null,
+          "link": null,
+          "tag": null
+        },
+        "turbo_product": {
+          "start_date": null,
+          "end_date": null,
+          "duration": null,
+          "start_hour": null,
+          "end_datetime": null
+        },
+        "tag": {},
+        "commercial_units": {},
+        "modify_score": 0,
+        "categories_count": 20,
+        "has_video": false,
+        "paid_quota": true,
+        "include_administration": false,
+        "md5": 194551860,
+        "hasGarage": true,
+        "penthouse": false,
+        "idForm": null,
+        "finalization_date": null,
+        "fair": {},
+        "duplicated": []
+      },
+      {
+        "id": 194226321,
+        "idFincaLegacy": null,
+        "title": "Apartamento en Venta en Belalcazar, Bogotá",
+        "typeID": 2,
+        "address": "Calle 51 #28a-29, Bogotá, Colombia",
+        "showAddress": true,
+        "country_id": 3,
+        "code": "194226321",
+        "code2": null,
+        "finances": false,
+        "grouped_ids": null,
+        "isMapFeatured": false,
+        "price": {
+          "amount": 454000000,
+          "admin_included": 454010000,
+          "hidePrice": false,
+          "currency": {
+            "id": 4,
+            "name": "$",
+            "rate": 3567.85
+          }
+        },
+        "price_amount_usd": 127248,
+        "price_admin_usd": 127250,
+        "locations": {
+          "location_point": "POINT (-74.078691 4.6404105)",
+          "location_main": {
+            "id": "260a7536-d962-4e7b-b957-3c03904c17df",
+            "name": "Belalcazar",
+            "slug": [
+              "neighbourhood-colombia-11-001-000240"
+            ],
+            "location_type": "neighbourhood"
+          },
+          "country": [
+            {
+              "id": "858656c1-bbb1-4b0d-b569-f61bbdebc8f0",
+              "name": "Colombia",
+              "slug": [
+                "country-48-colombia"
+              ]
+            }
+          ],
+          "state": [
+            {
+              "id": "2d9f0ad9-8b72-4364-a7dc-e161d7dddb4d",
+              "name": "Bogotá, d.c.",
+              "slug": [
+                "state-colombia-11-bogota-dc"
+              ],
+              "indicative": null
+            }
+          ],
+          "city": [
+            {
+              "id": "65d441f3-a239-4111-bc5b-01c5a268869f",
+              "name": "Bogotá",
+              "slug": [
+                "city-colombia-11-001"
+              ]
+            }
+          ],
+          "locality": [
+            {
+              "id": "77b9ebd4-07f6-46a5-9b50-d57605c6e5ee",
+              "name": "Teusaquillo",
+              "slug": [
+                "locality-colombia-bogota-dc-001-11-13"
+              ]
+            }
+          ],
+          "commune": [],
+          "zone": [
+            {
+              "id": "30e6fd5a-1df0-4007-90a9-b45c5f583284",
+              "name": "Zona occidental",
+              "slug": [
+                "zone-colombia-bogota-zona-occidental"
+              ]
+            }
+          ],
+          "region": [],
+          "neighbourhood": [
+            {
+              "id": "260a7536-d962-4e7b-b957-3c03904c17df",
+              "name": "Belalcazar",
+              "slug": [
+                "neighbourhood-colombia-11-001-000240"
+              ]
+            },
+            {
+              "id": "de7b6380-4589-466a-84c3-f0d424bd3a5a",
+              "name": "Ciudad universitaria",
+              "slug": [
+                "neighbourhood-colombia-11-001-000865"
+              ]
+            }
+          ],
+          "landmark": []
+        },
+        "technicalSheet": [
+          {
+            "field": "property_type_name",
+            "value": "Apartamento",
+            "text": "Tipo de Inmueble"
+          },
+          {
+            "field": "construction_state_name",
+            "value": "Usado",
+            "text": "Estado"
+          },
+          {
+            "field": "bathrooms",
+            "value": "2",
+            "text": "Baños"
+          }
+        ],
+        "image_count": 21,
+        "file_count": 0,
+        "link": "/apartamento-en-venta-en-belalcazar-bogota/194226321",
+        "property_type": {
+          "id": 2,
+          "name": "Apartamento"
+        },
+        "operation_type": {
+          "id": 1,
+          "name": "Venta"
+        },
+        "barter": false,
+        "facilities": [
+          {
+            "id": 251,
+            "name": "Balcón",
+            "group": "Interior"
+          },
+          {
+            "id": 266,
+            "name": "Calentador",
+            "group": "Interior"
+          },
+          {
+            "id": 277,
+            "name": "Circuito cerrado de TV",
+            "group": "Exterior"
+          }
+        ],
+        "m2": 90,
+        "m2Built": 90.4,
+        "m2apto": 90.4,
+        "m2Terrain": null,
+        "m2Terrace": null,
+        "hectares": null,
+        "created_at": "2026-09-08",
+        "updated_at": "2026-11-24",
+        "latitude": 4.6404105,
+        "longitude": -74.078691,
+        "source": 1,
+        "color": 3,
+        "project_group_md5": "property_194226321",
+        "project": [],
+        "pausd": false,
+        "pointType": false,
+        "zoom": 15,
+        "highlight": 18,
+        "hide_pct": 0,
+        "active": true,
+        "deleted": false,
+        "relevance": 94.8601,
+        "antiquity": 5,
+        "construction_year": null,
+        "notes": "",
+        "sold": false,
+        "soldDate": null,
+        "discount": null,
+        "draft": false,
+        "sign": null,
+        "guarantee": null,
+        "facilitiesNotApply": false,
+        "commonExpenses": {
+          "amount": 10000,
+          "hidePrice": false,
+          "currency": {
+            "id": 4,
+            "name": "$"
+          }
+        },
+        "price_variation": {},
+        "ceCurrencyID": 4,
+        "highlightDate": "2026-11-24",
+        "garage": 0,
+        "office": false,
+        "dispositionID": 1,
+        "bathrooms": 2,
+        "rooms": 0,
+        "seaview": false,
+        "livingPlace": false,
+        "condominium": false,
+        "frontLength": null,
+        "floorsCount": 5,
+        "apartmentsPerFloor": 0,
+        "floor": 2,
+        "neighborhood_id": 0,
+        "estate_id": 0,
+        "farmhouse": false,
+        "allowedHeight": "",
+        "isFavorite": false,
+        "isExternal": false,
+        "guests": 0,
+        "seasons": [],
+        "price_season": {},
+        "occupancies": [],
+        "temporal_price": null,
+        "temporal_currency": {},
+        "seaDistanceName": null,
+        "legacy_propID": 194226321,
+        "isProject": false,
+        "isProjectUnit": false,
+        "operation_type_id": 1,
+        "property_type_id": 2,
+        "currency": "$",
+        "currency_id": 4,
+        "hidePrice": false,
+        "stratum": 4,
+        "commonExpenses_currency": "$",
+        "constStatesID": 0,
+        "bedrooms": 3,
+        "event": {
+          "show": false,
+          "fecha_inicio_evento": null,
+          "link": null,
+          "tag": null
+        },
+        "turbo_product": {
+          "start_date": null,
+          "end_date": null,
+          "duration": null,
+          "start_hour": null,
+          "end_datetime": null
+        },
+        "tag": {},
+        "commercial_units": {},
+        "modify_score": 0,
+        "categories_count": 12,
+        "has_video": false,
+        "paid_quota": true,
+        "include_administration": false,
+        "md5": 194226321,
+        "hasGarage": false,
+        "penthouse": false,
+        "idForm": null,
+        "finalization_date": null,
+        "fair": {},
+        "duplicated": []
+      }
+    ],
+    "enlaces_paginacion": [
+      "https://www.fincaraiz.com.co/venta/apartamentos/teusaquillo/bogota/pagina2",
+      "https://cdn4.fincaraiz.com.co/frontend-fincaraiz/4236/_next/static/css/pages/searchPage.5e75e3b7.chunk.css",
+      "https://cdn4.fincaraiz.com.co/frontend-fincaraiz/4236/_next/pages/searchPage.css",
+      "https://cdn4.fincaraiz.com.co/frontend-fincaraiz/4236/_next/static/chunks/pages/_app-69e664d18ede4e53a9b7.js",
+      "https://cdn4.fincaraiz.com.co/frontend-fincaraiz/4236/_next/static/chunks/pages/searchPage-93650801fe08f3a09bdd.js",
+      "/venta/apartamentos/teusaquillo/bogota/pagina3",
+      "/venta/apartamentos/teusaquillo/bogota/pagina4",
+      "/venta/apartamentos/teusaquillo/bogota/pagina5",
+      "/venta/apartamentos/teusaquillo/bogota/pagina6",
+      "/venta/apartamentos/teusaquillo/bogota/pagina7"
+    ]
+  },
+  "arriendo": {
+    "ruta": "/arriendo/apartamentos/castilla/bogota",
+    "estado": 200,
+    "url_final": "https://www.fincaraiz.com.co/arriendo/apartamentos/castilla/zona-occidental/bogota",
+    "pageProps_claves": [
+      "params",
+      "FiltersContextInitialState",
+      "ConfigContextInitialState",
+      "fetchResult",
+      "apolloState",
+      "statusCode"
+    ],
+    "fetchResult_claves": [
+      "property",
+      "searchFast"
+    ],
+    "searchFast_sin_data": {
+      "paginatorInfo": {
+        "currentPage": 1,
+        "firstItem": 1,
+        "hasMorePages": true,
+        "lastItem": 21,
+        "lastPage": 3,
+        "perPage": 21,
+        "total": 51
+      }
+    },
+    "query": {
+      "hashed": "eyJmaWx0ZXJzIjp7Im9wZXJhdGlvbl90eXBlX2lkIjp7InZhbHVlIjoyLCJ0ZXh0IjoiQXJyaWVuZG8ifSwicHJvcGVydHlfdHlwZV9pZCI6W3sidmFsdWUiOjIsInRleHQiOiJBcGFydGFtZW50b3MifV0sImxvY2F0aW9ucyI6eyJ2YWx1ZSI6W3siY2l0eSI6W3sibmFtZSI6IkJvZ290w6EiLCJpZCI6IjY1ZDQ0MWYzLWEyMzktNDExMS1iYzViLTAxYzVhMjY4ODY5ZiIsInNsdWciOiJjaXR5LWNvbG9tYmlhLTExLTAwMSJ9XSwibmFtZSI6IkNhc3RpbGxhIiwiaWQiOiI4ZTNlYWVmMy1hYzg4LTQwNjgtYmY2NS01Mjc1ZWU1ZDA3ZjEiLCJ0eXBlIjoiTkVJR0hCT1VSSE9PRCIsInNsdWciOlsibmVpZ2hib3VyaG9vZC1jb2xvbWJpYS0xMS0wMDEtMDAwODcyIl0sImVzdGF0ZSI6eyJuYW1lIjoiQm9nb3TDoSwgZC5jLiIsImlkIjoiMmQ5ZjBhZDktOGI3Mi00MzY0LWE3ZGMtZTE2MWQ3ZGRkYjRkIiwic2x1ZyI6InN0YXRlLWNvbG9tYmlhLTExLWJvZ290YS1kYyJ9fV0sInRleHQiOiIifSwiY291bnRyeV9pZCI6MywiY3VycmVuY3lJRCI6eyJ0ZXh0IjoiJCIsInZhbHVlIjo0fSwibTJDdXJyZW5jeSI6eyJ0ZXh0IjoiJCIsInZhbHVlIjo0fSwib3JkZXIiOnsidGV4dCI6IlBvcHVsYXJpZGFkIiwidmFsdWUiOjJ9fSwic2VhcmNoX2tleSI6ImRkMzkzM2ViOTI1ZjBkNGVkOGQ4NzAyYzc4ZmJkMzc5IiwiY29uZmlncyI6eyJjb3VudHJ5X2lkIjoiMyIsImNvdW50cnlfbmFtZSI6IkNvbG9tYmlhIiwiY291bnRyeV9jYXBpdGFsIjoiQm9nb3TDoSIsImNvdW50cnlfY2FwaXRhbF9pZCI6ODcsImNvdW50cnlfY29kZSI6IkNPIiwic2l0ZV9uYW1lIjoiRmluY2FyYcOteiIsImxvZ28iOiJodHRwczovL2NkbjQuZmluY2FyYWl6LmNvbS5jby93ZWIvNmFkMjYwZmIyZTExZl9sb2dvLWZpbmNhcmFpei5wbmciLCJpbmZvcm1hdGlvbl9lbWFpbCI6ImluZm9AZmluY2FyYWl6LmNvbS5jbyIsInNhbGVzX2VtYWlsIjoiaW5mb0BmaW5jYXJhaXouY29tLmNvIiwibWFpbl9kb21haW4iOiJ3d3cuZmluY2FyYWl6LmNvbS5jbyIsInBob25lIjoiKDU5OCkgMjYwNSA1NTU1IiwiY3VycmVuY3kiOnsiaWQiOiI0IiwibmFtZSI6IiQifSwidGltZXpvbmUiOiJBbWVyaWNhL0JvZ290YSIsIklWQSI6MC4yMSwiYW5hbHl0aWNzX2lkIjoiVUEtMzU2NjYzOS03IiwiZ29vZ2xlX3RhZ19tYW5hZ2VyX2lkIjoiR1RNLU5IQkhNWEsiLCJydGJfaWQiOiJwcl9wczB6clhGdnNCQktZQlZlaFhQdiIsIm9uZXNpZ25hbF9jb25maWd1cmF0aW9uIjp7ImFwcF9pZCI6IiJ9LCJmYWNlYm9va19jb25maWd1cmF0aW9uIjp7InBpeGVsX2lkIjoiODU1OTIxNDY0NDQzNDI3In0sInBpbnRlcmVzdF9pZCI6IiAiLCJpbnN0YWdyYW1fY2xpZW50X2lkIjoiIiwic29jaWFsTWVkaWFMaW5rcyI6W3sic2x1ZyI6IkZpbmNhUmFpeiIsIm5hbWUiOiJMaW5rZWRJbiIsInVybCI6Imh0dHBzOi8vd3d3LmxpbmtlZGluLmNvbS9jb21wYW55L2ZpbmNhcmFpei1jb20tY28vIiwiaWNvbiI6Imljb24tbGlua2VkaW4ifSx7InNsdWciOiJGaW5jYVJhaXoiLCJuYW1lIjoiWW91VHViZSIsInVybCI6Imh0dHBzOi8vd3d3LnlvdXR1YmUuY29tL2MvZmluY2FyYWl6IiwiaWNvbiI6Imljb24teW91dHViZSJ9LHsic2x1ZyI6IkZpbmNhUmFpeiIsIm5hbWUiOiJJbnN0YWdyYW0iLCJ1cmwiOiJodHRwczovL3d3dy5pbnN0YWdyYW0uY29tL2ZpbmNhcmFpei5jb20uY28vIiwiaWNvbiI6Imljb24taW5zdGFncmFtIn0seyJzbHVnIjoiRmluY2FSYWl6IiwibmFtZSI6IkZhY2Vib29rIiwidXJsIjoiaHR0cHM6Ly93d3cuZmFjZWJvb2suY29tL2ZpbmNhcmFpei5jb20uY28iLCJpY29uIjoiaWNvbi1mYWNlYm9vay0xIn1dLCJoZWFkZXJfbGlua3MiOlt7ImlkIjoiNDciLCJ0aXRsZSI6IlByb3llY3RvcyBkZSB2aXZpZW5kYSIsImxpbmsiOiIvcHJveWVjdG9zLXZpdmllbmRhIn0seyJpZCI6IjQ4IiwidGl0bGUiOiJWZW50YSIsImxpbmsiOiIvdmVudGEifSx7ImlkIjoiNDkiLCJ0aXRsZSI6IkFycmllbmRvIiwibGluayI6Ii9hcnJpZW5kbyJ9LHsiaWQiOiI1NyIsInRpdGxlIjoiTm90aWNpYXMiLCJsaW5rIjoiaHR0cHM6Ly93d3cuZmluY2FyYWl6LmNvbS5jby9ibG9nLyJ9XSwib3ZfcGF0aCI6Imh0dHBzOi8vb3YuZmluY2FyYWl6LmNvbS5jby8ifX0="
+    },
+    "page": "/searchPage",
+    "ejemplos": [
+      {
+        "id": 194174381,
+        "idFincaLegacy": null,
+        "title": "Apartamento en Arriendo en Castilla, Bogotá",
+        "typeID": 2,
+        "address": "CALLE 12C 71C- 31",
+        "showAddress": true,
+        "country_id": 3,
+        "code": "194174381",
+        "code2": "1233-655",
+        "finances": false,
+        "grouped_ids": null,
+        "isMapFeatured": false,
+        "price": {
+          "amount": 3000000,
+          "admin_included": 3000000,
+          "hidePrice": false,
+          "currency": {
+            "id": 4,
+            "name": "$",
+            "rate": 3522.02
+          }
+        },
+        "price_amount_usd": 852,
+        "price_admin_usd": 852,
+        "locations": {
+          "location_point": "POINT (-74.1401447 4.6395037)",
+          "location_main": {
+            "id": "8e3eaef3-ac88-4068-bf65-5275ee5d07f1",
+            "name": "Castilla",
+            "slug": [
+              "neighbourhood-colombia-11-001-000872"
+            ],
+            "location_type": "neighbourhood"
+          },
+          "country": [
+            {
+              "id": "858656c1-bbb1-4b0d-b569-f61bbdebc8f0",
+              "name": "Colombia",
+              "slug": [
+                "country-48-colombia"
+              ]
+            }
+          ],
+          "state": [
+            {
+              "id": "2d9f0ad9-8b72-4364-a7dc-e161d7dddb4d",
+              "name": "Bogotá, d.c.",
+              "slug": [
+                "state-colombia-11-bogota-dc"
+              ],
+              "indicative": null
+            }
+          ],
+          "city": [
+            {
+              "id": "65d441f3-a239-4111-bc5b-01c5a268869f",
+              "name": "Bogotá",
+              "slug": [
+                "city-colombia-11-001"
+              ]
+            }
+          ],
+          "locality": [
+            {
+              "id": "dd4e6073-d869-49e7-bf96-f56ef12a84b9",
+              "name": "Kennedy",
+              "slug": [
+                "locality-colombia-bogota-dc-001-11-08"
+              ]
+            }
+          ],
+          "commune": [],
+          "zone": [
+            {
+              "id": "30e6fd5a-1df0-4007-90a9-b45c5f583284",
+              "name": "Zona occidental",
+              "slug": [
+                "zone-colombia-bogota-zona-occidental"
+              ]
+            }
+          ],
+          "region": [],
+          "neighbourhood": [
+            {
+              "id": "540b4f83-352f-4713-bc59-a5d4b0cda952",
+              "name": "Bavaria techo et. ii",
+              "slug": [
+                "neighbourhood-colombia-11-001-000463"
+              ]
+            },
+            {
+              "id": "8e3eaef3-ac88-4068-bf65-5275ee5d07f1",
+              "name": "Castilla",
+              "slug": [
+                "neighbourhood-colombia-11-001-000872"
+              ]
+            },
+            {
+              "id": "170d32ab-6ed3-4c52-97b0-30f36ab1f59f",
+              "name": "Bavaria",
+              "slug": [
+                "neighbourhood-colombia-11-001-000463"
+              ]
+            }
+          ],
+          "landmark": []
+        },
+        "technicalSheet": [
+          {
+            "field": "property_type_name",
+            "value": "Apartamento",
+            "text": "Tipo de Inmueble"
+          },
+          {
+            "field": "construction_state_name",
+            "value": "Usado",
+            "text": "Estado"
+          },
+          {
+            "field": "bathrooms",
+            "value": "2",
+            "text": "Baños"
+          }
+        ],
+        "image_count": 20,
+        "file_count": 0,
+        "link": "/apartamento-en-arriendo-en-castilla-bogota/194174381",
+        "property_type": {
+          "id": 2,
+          "name": "Apartamento"
+        },
+        "operation_type": {
+          "id": 2,
+          "name": "Arriendo"
+        },
+        "barter": false,
+        "facilities": [
+          {
+            "id": 241,
+            "name": "Amoblado",
+            "group": "Interior"
+          },
+          {
+            "id": 243,
+            "name": "Ascensor",
+            "group": "Exterior"
+          },
+          {
+            "id": 253,
+            "name": "Baño Auxiliar",
+            "group": "Interior"
+          }
+        ],
+        "m2": 67,
+        "m2Built": 67,
+        "m2apto": 67,
+        "m2Terrain": 67,
+        "m2Terrace": null,
+        "hectares": null,
+        "created_at": "2026-08-27",
+        "updated_at": "2026-11-17",
+        "latitude": 4.6395037,
+        "longitude": -74.1401447,
+        "source": null,
+        "color": 3,
+        "project_group_md5": "property_194174381",
+        "project": [],
+        "pausd": false,
+        "pointType": false,
+        "zoom": 15,
+        "highlight": 18,
+        "hide_pct": 0,
+        "active": true,
+        "deleted": false,
+        "relevance": 95,
+        "antiquity": 4,
+        "construction_year": null,
+        "notes": "",
+        "sold": false,
+        "soldDate": null,
+        "discount": null,
+        "draft": false,
+        "sign": null,
+        "guarantee": null,
+        "facilitiesNotApply": false,
+        "commonExpenses": {
+          "amount": 0,
+          "hidePrice": false,
+          "currency": {
+            "id": 4,
+            "name": "$"
+          }
+        },
+        "price_variation": {},
+        "ceCurrencyID": 4,
+        "highlightDate": "2026-11-17",
+        "garage": 1,
+        "office": false,
+        "dispositionID": 1,
+        "bathrooms": 2,
+        "rooms": 3,
+        "seaview": false,
+        "livingPlace": false,
+        "condominium": false,
+        "frontLength": null,
+        "floorsCount": 0,
+        "apartmentsPerFloor": 0,
+        "floor": 0,
+        "neighborhood_id": 0,
+        "estate_id": 0,
+        "farmhouse": false,
+        "allowedHeight": "",
+        "isFavorite": false,
+        "isExternal": false,
+        "guests": 0,
+        "seasons": [],
+        "price_season": {},
+        "occupancies": [],
+        "temporal_price": null,
+        "temporal_currency": {},
+        "seaDistanceName": null,
+        "legacy_propID": 194174381,
+        "isProject": false,
+        "isProjectUnit": false,
+        "operation_type_id": 2,
+        "property_type_id": 2,
+        "currency": "$",
+        "currency_id": 4,
+        "hidePrice": false,
+        "stratum": 4,
+        "commonExpenses_currency": "$",
+        "constStatesID": 0,
+        "bedrooms": 3,
+        "event": {
+          "show": false,
+          "fecha_inicio_evento": null,
+          "link": null,
+          "tag": null
+        },
+        "turbo_product": {
+          "start_date": null,
+          "end_date": null,
+          "duration": null,
+          "start_hour": null,
+          "end_datetime": null
+        },
+        "tag": {},
+        "commercial_units": {},
+        "modify_score": 0,
+        "categories_count": 17,
+        "has_video": false,
+        "paid_quota": true,
+        "include_administration": false,
+        "md5": 194174381,
+        "hasGarage": true,
+        "penthouse": false,
+        "idForm": null,
+        "finalization_date": null,
+        "fair": {},
+        "duplicated": []
+      }
+    ],
+    "enlaces_paginacion": [
+      "https://cdn4.fincaraiz.com.co/frontend-fincaraiz/4236/_next/static/css/pages/searchPage.5e75e3b7.chunk.css",
+      "https://cdn4.fincaraiz.com.co/frontend-fincaraiz/4236/_next/pages/searchPage.css",
+      "https://cdn4.fincaraiz.com.co/frontend-fincaraiz/4236/_next/static/chunks/pages/_app-69e664d18ede4e53a9b7.js",
+      "https://cdn4.fincaraiz.com.co/frontend-fincaraiz/4236/_next/static/chunks/pages/searchPage-93650801fe08f3a09bdd.js",
+      "/arriendo/apartamentos/castilla/zona-occidental/bogota/pagina2",
+      "/arriendo/apartamentos/castilla/zona-occidental/bogota/pagina3"
+    ]
+  }
+}
